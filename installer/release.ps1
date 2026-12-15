@@ -1,4 +1,4 @@
-# Публикация: репозиторий на GitHub + релиз со всеми сборками.
+﻿# Публикация: репозиторий на GitHub + релиз со всеми сборками.
 # Запуск: powershell -ExecutionPolicy Bypass -File installer\release.ps1 [-Tag v3.0.0]
 param([string]$Tag = "v3.0.0", [string]$Repo = "metla")
 $ErrorActionPreference = "Stop"
@@ -25,4 +25,4 @@ $notes = @"
 Сайт: https://metla-cleaners.web.app · Поддержать автора: https://dalink.to/dokkitheone
 "@
 & $gh release create $Tag @assets --title "Метла 3.0" --notes $notes
-& $gh release view $Tag --json url,assets --jq '.url, (.assets[] | .name + "  " + .url)'
+& $gh release view $Tag --json assets --jq '.assets[].url'

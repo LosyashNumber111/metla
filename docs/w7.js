@@ -1273,27 +1273,22 @@ Technical information:
     msg(L(`Windows не удаётся открыть этот файл:\n${name}\n\nВозможно, это просто мусор.`, `Windows cannot open this file:\n${name}\n\nIt may just be junk.`), { icon: 'warn' });
   }
 
-  /* ── Центр загрузок: все платформы; недоступные файлы помечаются «скоро» */
+  /* ── Центр загрузок: файлы из последнего релиза на GitHub (APK там лежит как есть — телефон ставит его сразу) */
+  const GH = 'https://github.com/LosyashNumber111/metla';
   function mkDownloads(w) {
     const rows = [
-      ['Windows 10 / 11', 'Metla-Setup.zip', 'i-exe', ['Установщик: распакуйте и запустите Metla-Setup.exe', 'Installer: extract and run Metla-Setup.exe']],
-      ['Android 8+', 'Metla-Android.zip', 'i-dl', ['Скачайте на телефон, откройте архив в приложении «Файлы» и нажмите Metla-Android.apk. Разрешите установку из этого источника.', 'Download on your phone, open the archive in the Files app and tap Metla-Android.apk. Allow installs from this source.']],
-      ['macOS 11+ (Apple Silicon)', 'Metla-macOS-arm64.zip', 'i-comp', ['Метла.app: правый щелчок → Открыть', 'Metla.app: right-click → Open']],
-      ['macOS 11+ (Intel)', 'Metla-macOS-x64.zip', 'i-comp', ['Метла.app: правый щелчок → Открыть', 'Metla.app: right-click → Open']],
-      ['Linux x64', 'Metla-Linux-x64.tar.gz', 'i-cmd', ['Распакуйте и запустите install.sh', 'Extract and run install.sh']],
+      ['Windows 10 / 11', 'Metla-Setup.exe', '0,5', 'i-exe', ['Установщик. Права администратора не нужны.', 'Installer. No admin rights needed.']],
+      ['Android 8+', 'Metla-Android.apk', '0,09', 'i-dl', ['Откройте файл на телефоне и разрешите установку из этого источника.', 'Open the file on your phone and allow installs from this source.']],
+      ['macOS 11+ (Apple Silicon)', 'Metla-macOS-arm64.zip', '12', 'i-comp', ['Первый запуск: правый щелчок по Метла.app → Открыть.', 'First launch: right-click Metla.app → Open.']],
+      ['macOS 11+ (Intel)', 'Metla-macOS-x64.zip', '13', 'i-comp', ['Первый запуск: правый щелчок по Метла.app → Открыть.', 'First launch: right-click Metla.app → Open.']],
+      ['Linux x64', 'Metla-Linux-x64.tar.gz', '13', 'i-cmd', ['Распакуйте и запустите install.sh.', 'Extract and run install.sh.']],
     ];
-    w.body.innerHTML = `<div class="pad"><h2>${T('Скачать Метлу', 'Download Metla')}</h2>
-      <table class="list-tbl">${rows.map(r => `<tr data-f="${r[1]}"><td style="width:40px">${ico(r[2])}</td><td><b>${r[0]}</b><div class="meta">${T(r[3][0], r[3][1])}</div></td><td class="st" style="text-align:right;white-space:nowrap">…</td></tr>`).join('')}</table>
+    w.body.innerHTML = `<div class="pad"><h2>${T('Скачать Метлу 3.0', 'Download Metla 3.0')}</h2>
+      <table class="list-tbl">${rows.map(r => `<tr><td style="width:40px">${ico(r[3])}</td><td><b>${r[0]}</b><div class="meta">${T(r[4][0], r[4][1])}</div></td>
+        <td style="text-align:right;white-space:nowrap"><a class="btn" href="${GH}/releases/latest/download/${r[1]}">${T('Скачать', 'Download')}</a><div class="meta">${EN ? r[2].replace(',', '.') : r[2]} ${T('МБ', 'MB')}</div></td></tr>`).join('')}</table>
+      <div class="row"><a href="${GH}/releases" target="_blank" rel="noopener">${T('Все версии', 'All releases')}</a> · <a href="${GH}" target="_blank" rel="noopener">${T('Исходный код на GitHub', 'Source code on GitHub')}</a></div>
       <div class="info"><span class="ii">i</span><div>${T('Метла бесплатна. Если она вам помогла — можно поддержать автора.', 'Metla is free. If it helped you, you can support the author.')}
       <a href="https://dalink.to/dokkitheone" target="_blank" rel="noopener">${T('Поддержать автора', 'Support the author')}</a></div></div></div>`;
-    $$('tr[data-f]', w.body).forEach(tr => {
-      const f = tr.dataset.f, st = $('.st', tr);
-      fetch(f, { method: 'HEAD' }).then(r => {
-        if (!r.ok) throw 0;
-        const mb = (+r.headers.get('content-length') || 0) / 1048576;
-        st.innerHTML = `<a class="btn" href="${f}" download>${esc(L('Скачать', 'Download'))}</a><div class="meta">${mb ? (mb < 1 ? mb.toFixed(2) : mb.toFixed(1)).replace('.', EN ? '.' : ',') + ' ' + L('МБ', 'MB') : ''}</div>`;
-      }).catch(() => { st.innerHTML = `<span class="meta">${esc(L('скоро', 'coming soon'))}</span>`; });
-    });
     w.el.style.height = 'auto';
   }
 
