@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>11</LangVersion>
+    <RootNamespace>Metla</RootNamespace>
+    <AssemblyName>Metla</AssemblyName>
+    <AssemblyTitle>Метла — уборка и защита диска</AssemblyTitle>
+    <Product>Метла</Product>
+    <Version>3.0.0</Version>
+    <ApplicationIcon>metla.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Запускается на любой установленной среде .NET 7/8/9/10 -->
+    <RollForward>LatestMajor</RollForward>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <TieredPGO>true</TieredPGO>
+    <!-- unsafe: прямые вызовы WinRT (статистика трафика) и ETW без дополнительных пакетов -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="metla.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WinForms нужен только для значка в трее: без глобальных using, чтобы не путать типы с WPF -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metla-cleaners.web.app/sitemap.xml

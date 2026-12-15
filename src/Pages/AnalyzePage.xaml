@@ -1,0 +1,163 @@
+<UserControl x:Class="Metla.Pages.AnalyzePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Style="{StaticResource ToolStrip}">
+      <DockPanel LastChildFill="False">
+        <TextBlock Text="Диск:" VerticalAlignment="Center" Margin="2,0,8,0"/>
+        <WrapPanel x:Name="DriveChips" VerticalAlignment="Center"/>
+        <Button Style="{StaticResource Tool}" Content="Папка…" Click="Folder_Click"/>
+        <Border Style="{StaticResource VSep}"/>
+        <Button x:Name="GoButton" Style="{StaticResource Primary}" Content="Сканировать" Click="Go_Click"/>
+        <Button x:Name="StopButton" Style="{StaticResource Tool}" Content="Стоп" Click="Stop_Click" Margin="4,0,0,0" IsEnabled="False"/>
+        <Border Style="{StaticResource VSep}"/>
+        <Button x:Name="UpButton" Style="{StaticResource Tool}" Content="↑ Вверх" Click="Up_Click" IsEnabled="False" ToolTip="Backspace"/>
+        <Button Style="{StaticResource Tool}" Content="Экспорт CSV" Click="Export_Click" ToolTip="Сохранить содержимое текущей папки и правый список"/>
+      </DockPanel>
+    </Border>
+    <ProgressBar x:Name="Bar" DockPanel.Dock="Top" IsIndeterminate="True" Visibility="Hidden" Height="2"/>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Toolbar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="10,5">
+      <DockPanel LastChildFill="True">
+        <Button DockPanel.Dock="Right" Style="{StaticResource Danger}" Content="Удалить" Click="DeleteForever_Click" Margin="6,0,0,0" ToolTip="Без корзины"/>
+        <Button DockPanel.Dock="Right" Content="В корзину" Click="Recycle_Click" Margin="6,0,0,0"/>
+        <Button DockPanel.Dock="Right" Content="Показать в проводнике" Click="Reveal_Click"/>
+        <TextBlock x:Name="StatusText" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   Text="Двойной щелчок по папке открывает её. Ctrl/Shift — выбрать несколько."/>
+      </DockPanel>
+    </Border>
+
+    <Grid Margin="10,8,10,8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.3*"/>
+        <ColumnDefinition Width="8"/>
+        <ColumnDefinition Width="*" MinWidth="300"/>
+      </Grid.ColumnDefinitions>
+
+      <DockPanel Margin="0,0,0,6" LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <RadioButton x:Name="ViewList" Style="{StaticResource Chip}" Content="Список" GroupName="view" IsChecked="True" Checked="View_Checked"/>
+          <RadioButton x:Name="ViewMap" Style="{StaticResource Chip}" Content="Карта" GroupName="view" Checked="View_Checked"
+                       ToolTip="Прямоугольник тем больше, чем больше папка. Щелчок открывает папку, правый щелчок — на уровень вверх"/>
+        </StackPanel>
+        <WrapPanel x:Name="Crumbs" VerticalAlignment="Center"/>
+      </DockPanel>
+      <TextBlock x:Name="InfoText" Grid.Row="0" Grid.Column="2" Foreground="{DynamicResource Muted}" Margin="0,0,0,6"
+                 TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="Выберите диск и нажмите «Сканировать»."/>
+
+      <Border x:Name="MapBorder" Grid.Row="1" Visibility="Collapsed" BorderBrush="{DynamicResource LineStrong}" BorderThickness="1"
+              Background="{DynamicResource Panel}" ClipToBounds="True">
+        <Canvas x:Name="MapCanvas" SizeChanged="MapCanvas_SizeChanged" Background="Transparent" MouseRightButtonUp="MapCanvas_RightClick"/>
+      </Border>
+      <DataGrid x:Name="FolderGrid" Grid.Row="1" MouseDoubleClick="FolderGrid_DoubleClick" GotFocus="Grid_GotFocus"
+                SelectionMode="Extended" PreviewKeyDown="FolderGrid_KeyDown">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+          <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="80" SortMemberPath="Size">
+            <DataGridTextColumn.ElementStyle>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource Num}"/>
+            </DataGridTextColumn.ElementStyle>
+          </DataGridTextColumn>
+          <DataGridTemplateColumn Header="%" Width="110" SortMemberPath="Size">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <Grid>
+                  <Grid Height="11" Width="62" HorizontalAlignment="Left" Background="{DynamicResource BarTrack}">
+                    <Border Background="{DynamicResource Accent}" Width="{Binding BarWidth}" HorizontalAlignment="Left"/>
+                  </Grid>
+                  <TextBlock Text="{Binding ShareText}" HorizontalAlignment="Right" Foreground="{DynamicResource Muted}"/>
+                </Grid>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Файлов" Binding="{Binding FilesText}" Width="72" SortMemberPath="Files">
+            <DataGridTextColumn.ElementStyle>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource Num}">
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+              </Style>
+            </DataGridTextColumn.ElementStyle>
+          </DataGridTextColumn>
+        </DataGrid.Columns>
+        <DataGrid.RowStyle>
+          <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Muted}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </DataGrid.RowStyle>
+      </DataGrid>
+
+      <DockPanel Grid.Row="1" Grid.Column="2">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+          <RadioButton x:Name="TabTips" Style="{StaticResource Chip}" Content="Можно удалить" GroupName="side" IsChecked="True" Checked="Side_Checked"/>
+          <RadioButton x:Name="TabBig" Style="{StaticResource Chip}" Content="Крупные" GroupName="side" Checked="Side_Checked"/>
+          <RadioButton x:Name="TabOld" Style="{StaticResource Chip}" Content="Старые" GroupName="side" Checked="Side_Checked"
+                       ToolTip="Файлы больше 50 МБ, которые не менялись больше года"/>
+          <RadioButton x:Name="TabEmpty" Style="{StaticResource Chip}" Content="Пустые папки" GroupName="side" Checked="Side_Checked"/>
+          <RadioButton x:Name="TabTypes" Style="{StaticResource Chip}" Content="Типы" GroupName="side" Checked="Side_Checked"/>
+        </StackPanel>
+        <StackPanel x:Name="TypeChart" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,8">
+          <Grid x:Name="TypeBar" Height="16"/>
+          <WrapPanel x:Name="TypeLegend" Margin="0,6,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="SideEmpty" DockPanel.Dock="Top" Foreground="{DynamicResource Muted}" Visibility="Collapsed" Margin="2,0,0,6"/>
+        <DataGrid x:Name="SideGrid" SelectionMode="Extended" GotFocus="Grid_GotFocus" MouseDoubleClick="SideGrid_DoubleClick">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                  <Setter Property="ToolTip" Value="{Binding Path}"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="" Binding="{Binding Extra}" Width="Auto">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="76" SortMemberPath="Size">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock" BasedOn="{StaticResource Num}"/>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+          </DataGrid.Columns>
+          <DataGrid.GroupStyle>
+            <GroupStyle>
+              <GroupStyle.ContainerStyle>
+                <Style TargetType="GroupItem">
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="GroupItem">
+                        <StackPanel>
+                          <Border Style="{StaticResource GroupHeader}" ToolTip="{Binding Items[0].GroupHint}">
+                            <DockPanel>
+                              <TextBlock DockPanel.Dock="Right" FontWeight="SemiBold" Text="{Binding Items[0].GroupTotal}"/>
+                              <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis">
+                                <Run Text="{Binding Name, Mode=OneWay}"/>
+                                <Run Text="{Binding Items[0].GroupHint, Mode=OneWay}" FontWeight="Normal" Foreground="{DynamicResource Muted}"/>
+                              </TextBlock>
+                            </DockPanel>
+                          </Border>
+                          <ItemsPresenter/>
+                        </StackPanel>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </GroupStyle.ContainerStyle>
+            </GroupStyle>
+          </DataGrid.GroupStyle>
+        </DataGrid>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

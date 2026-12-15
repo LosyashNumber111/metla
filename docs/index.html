@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Метла — очистка и защита диска для Windows</title>
+<meta name="description" content="Метла — бесплатная программа для очистки диска, поиска дубликатов и проверки на вирусы. Metla — free disk cleanup and protection tool for Windows.">
+<link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://metla-cleaners.web.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Метла">
+<meta property="og:url" content="https://metla-cleaners.web.app/">
+<meta property="og:title" content="Метла — бесплатная очистка и защита диска для Windows">
+<meta property="og:description" content="Очистка кэшей и временных файлов, анализ диска, дубликаты и дополнительная проверка на вирусы поверх Защитника Windows. Сайт — рабочий стол Windows 7 в браузере.">
+<meta property="og:image" content="https://metla-cleaners.web.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://metla-cleaners.web.app/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Метла (Metla)",
+  "alternateName": "Metla",
+  "url": "https://metla-cleaners.web.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Бесплатная программа для очистки диска, анализа занятого места, поиска дубликатов и дополнительной проверки на вирусы через движок Защитника Windows (AMSI).",
+  "downloadUrl": "https://metla-cleaners.web.app/Metla-Setup.zip",
+  "inLanguage": ["ru", "en"],
+  "image": "https://metla-cleaners.web.app/img/og.jpg",
+  "screenshot": "https://metla-cleaners.web.app/img/clean.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<noscript><style>#metla-src { display: block !important; } body { overflow: auto !important; background: #fff; }</style></noscript>
+<link rel="stylesheet" href="w7.css?v=12">
+<script>
+  (function () {
+    var h = document.documentElement, t = 'light', l = 'ru';
+    try { t = localStorage.getItem('m7-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      l = q || localStorage.getItem('m7-lang') || (/^(ru|uk|be|kk)/i.test(navigator.language || 'ru') ? 'ru' : 'en');
+    } catch (e) {}
+    h.classList.add('js'); h.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    h.lang = l === 'en' ? 'en' : 'ru';
+  })();
+</script>
+</head>
+<body>
+
+<!-- значки и логотип -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#e2361b"/></linearGradient>
+    <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f04a"/><stop offset="1" stop-color="#5f9e0a"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#0b7fd6"/></linearGradient>
+    <linearGradient id="gY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f7a600"/></linearGradient>
+    <linearGradient id="gScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#1e6fc8"/></linearGradient>
+    <linearGradient id="gBin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9dbea"/><stop offset=".5" stop-color="#f4f9fd"/><stop offset="1" stop-color="#a9c3da"/></linearGradient>
+    <linearGradient id="gFold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0b429"/></linearGradient>
+    <linearGradient id="gCalc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9bb2"/><stop offset="1" stop-color="#4a586c"/></linearGradient>
+    <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6fb"/><stop offset="1" stop-color="#aebdd0"/></linearGradient>
+    <linearGradient id="gDrive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9aa3ad"/></linearGradient>
+    <linearGradient id="gDvd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e4ff"/><stop offset=".5" stop-color="#ffd6f0"/><stop offset="1" stop-color="#d0fff0"/></linearGradient>
+    <radialGradient id="gGlobe" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#1e6fc8"/></radialGradient>
+    <radialGradient id="gHelp" cx=".4" cy=".3" r=".7"><stop offset="0" stop-color="#9fd2ff"/><stop offset="1" stop-color="#1d6fc9"/></radialGradient>
+    <linearGradient id="gShield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe06f"/><stop offset="1" stop-color="#1e8c1e"/></linearGradient>
+
+    <linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset=".51" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <symbol id="winlogo" viewBox="-6 0 106 100">
+      <g transform="rotate(-4 47 48)">
+        <path d="M5 17C17 11 31 11 45 16L41 45C28 40 15 40 1 45Z" fill="url(#gR)"/>
+        <path d="M49 17C62 22 76 22 93 14L89 43C73 50 59 50 45 46Z" fill="url(#gG)"/>
+        <path d="M0 49C14 44 27 44 40 49L36 78C23 73 10 73-4 78Z" fill="url(#gB)"/>
+        <path d="M44 50C57 55 71 55 88 47L84 76C68 84 54 84 40 79Z" fill="url(#gY)"/>
+        <path d="M5 17C17 11 31 11 45 16L43 30C29 27 16 27 3 31ZM49 17C62 22 76 22 93 14L91 29C75 35 61 35 47 31Z" fill="url(#gGloss)"/>
+      </g>
+    </symbol>
+    <symbol id="i-comp" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="27" rx="2" fill="#3b4655"/><rect x="7.5" y="9.5" width="33" height="22" fill="url(#gScr)"/><path d="M7.5 9.5h33v8C30 14 18 22 7.5 18z" fill="#fff" opacity=".25"/><path d="M19 34h10l2 6H17z" fill="#8a96a6"/><rect x="13" y="40" width="22" height="3" rx="1" fill="#5c6878"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 48 48"><path d="M10 12h28l-3 31H13z" fill="url(#gBin)" stroke="#5b7a96"/><ellipse cx="24" cy="12" rx="14" ry="3.5" fill="#e6eff6" stroke="#5b7a96"/><path d="M16 16l2 24M24 16v24M32 16l-2 24" stroke="#7f9bb5" stroke-opacity=".6"/></symbol>
+    <symbol id="i-binf" viewBox="0 0 48 48"><path d="M13 13l4-9 8 4 7-5 4 10z" fill="#fff" stroke="#8a9aaa"/><path d="M19 12l7-7 6 7" fill="#f5e7a8" stroke="#b9a35a"/><use href="#i-bin"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 12a2 2 0 0 1 2-2h12l4 4h20a2 2 0 0 1 2 2v4H4z" fill="#d9a92f"/><path d="M4 18h40v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="url(#gFold)"/><path d="M4 18h40v3H4z" fill="#fff" opacity=".35"/></symbol>
+    <symbol id="i-note" viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="37" rx="1" fill="#fff" stroke="#7a8da6"/><rect x="9" y="6" width="30" height="7" fill="#5aa0e6"/><path d="M14 19h20M14 24h20M14 29h20M14 34h14" stroke="#9fb3c8" stroke-width="1.5"/><path d="M13 4v5M19 4v5M25 4v5M31 4v5M35 4v5" stroke="#555" stroke-width="1.5"/></symbol>
+    <symbol id="i-txt" viewBox="0 0 48 48"><path d="M10 4h20l8 8v32H10z" fill="#fff" stroke="#7a8da6"/><path d="M30 4v8h8" fill="#e3e9f1" stroke="#7a8da6"/><path d="M15 18h18M15 23h18M15 28h18M15 33h12" stroke="#8aa0b8" stroke-width="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 48 48"><use href="#i-txt"/><rect x="6" y="24" width="18" height="16" rx="2" fill="#2b5fb4"/><path d="M9 28l2.5 9 3-7 3 7 2.5-9" stroke="#fff" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="i-exe" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="2" fill="#fff" stroke="#5c6f88"/><rect x="5" y="9" width="38" height="7" rx="2" fill="#3d7fd0"/><rect x="10" y="21" width="12" height="13" fill="#d5e3f3"/><path d="M26 22h12M26 27h12M26 32h8" stroke="#9fb3c8" stroke-width="1.5"/></symbol>
+    <symbol id="i-img" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="1" fill="#fff" stroke="#7a8da6"/><rect x="8" y="12" width="32" height="24" fill="#8fd0ff"/><path d="M8 36l10-12 7 8 5-5 10 9z" fill="#3f9a2c"/><circle cx="32" cy="18" r="3" fill="#ffe14d"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="40" rx="3" fill="url(#gCalc)" stroke="#3e4c5e"/><rect x="14" y="8" width="20" height="8" rx="1" fill="#d8f0d0" stroke="#5a6f5a"/><g fill="#fff"><rect x="14" y="20" width="5" height="4"/><rect x="21.5" y="20" width="5" height="4"/><rect x="29" y="20" width="5" height="4"/><rect x="14" y="27" width="5" height="4"/><rect x="21.5" y="27" width="5" height="4"/><rect x="14" y="34" width="5" height="4"/><rect x="21.5" y="34" width="5" height="4"/></g><rect x="29" y="27" width="5" height="11" fill="#f0a020"/></symbol>
+    <symbol id="i-mines" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" fill="#c0c0c0" stroke="#7b7b7b"/><g stroke="#000" stroke-width="3"><path d="M24 9v30M9 24h30M13 13l22 22M35 13L13 35"/></g><circle cx="24" cy="24" r="10" fill="#000"/><rect x="19" y="19" width="4" height="4" fill="#fff"/></symbol>
+    <symbol id="i-paint" viewBox="0 0 48 48"><path d="M24 5C12 5 4 13 4 23c0 8 6 12 11 11 4-1 3-6 7-6 5 0 4 7 9 7 8 0 13-6 13-13C44 12 35 5 24 5z" fill="#f1ddb0" stroke="#a5865a"/><circle cx="14" cy="18" r="3.5" fill="#e2402a"/><circle cx="23" cy="12" r="3.5" fill="#f0c020"/><circle cx="33" cy="15" r="3.5" fill="#3f9a2c"/><circle cx="36" cy="25" r="3.5" fill="#2a7fd6"/><path d="M42 29L23 45l-3-2 18-17z" fill="#7a4e2e"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="2" fill="#111" stroke="#5c6f88"/><rect x="4" y="8" width="40" height="6" rx="2" fill="#c9d6e6"/><path d="M10 21l6 4-6 4" stroke="#ddd" stroke-width="2.4" fill="none"/><path d="M19 31h10" stroke="#ddd" stroke-width="2.4"/></symbol>
+    <symbol id="i-cp" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="28" rx="2" fill="#eaf2fb" stroke="#5c6f88"/><rect x="10" y="22" width="6" height="10" fill="#3f9a2c"/><rect x="19" y="14" width="6" height="18" fill="#2a7fd6"/><rect x="28" y="18" width="6" height="14" fill="#f0a020"/><path d="M20 36h8l1 5h-10z" fill="#8a96a6"/><rect x="14" y="41" width="20" height="3" rx="1" fill="#5c6878"/></symbol>
+    <symbol id="i-pers" viewBox="0 0 48 48"><use href="#i-comp"/><path d="M34 22c-7 0-11 4-11 9 0 3 2 5 4 5 2 0 2-3 4-3 3 0 2 4 5 4 4 0 7-3 7-7 0-5-4-8-9-8z" fill="#f1ddb0" stroke="#a5865a"/><circle cx="29" cy="28" r="1.8" fill="#e2402a"/><circle cx="34" cy="26" r="1.8" fill="#3f9a2c"/><circle cx="39" cy="29" r="1.8" fill="#2a7fd6"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 48 48"><rect x="6" y="28" width="36" height="14" rx="2" fill="url(#gBox)" stroke="#5c6f88"/><path d="M24 4v20M14 16l10 10 10-10" stroke="#2f8a1f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4v20M14 16l10 10 10-10" stroke="#8fe36c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="url(#gGlobe)" stroke="#1d4f8a"/><path d="M14 14c4 2 6 0 9 3s-2 6 2 8 6-2 8 2-3 8-6 9M30 9c-2 3 0 5 3 6" stroke="#3f9a2c" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="24" rx="23" ry="7" fill="none" stroke="#f0b400" stroke-width="2.5" transform="rotate(-25 24 24)"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 48 48"><rect x="4" y="18" width="40" height="18" rx="3" fill="url(#gDrive)" stroke="#555"/><rect x="8" y="29" width="20" height="3" fill="#333" opacity=".5"/><circle cx="38" cy="30" r="2" fill="#2fd632"/></symbol>
+    <symbol id="i-sysdrive" viewBox="0 0 48 48"><use href="#i-drive"/><svg x="15" y="2" width="18" height="18" viewBox="-6 0 106 100"><use href="#winlogo"/></svg></symbol>
+    <symbol id="i-dvd" viewBox="0 0 48 48"><use href="#i-drive"/><circle cx="17" cy="13" r="10" fill="url(#gDvd)" stroke="#888"/><circle cx="17" cy="13" r="2.5" fill="#fff" stroke="#888"/></symbol>
+    <symbol id="i-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#gHelp)" stroke="#1d4f8a"/><text x="24" y="33" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff" font-family="Georgia,serif">?</text></symbol>
+    <symbol id="i-run" viewBox="0 0 48 48"><use href="#i-exe"/><path d="M22 30l11-9v5h7v8h-7v5z" fill="#2f9a2f" stroke="#fff"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 48 48"><rect x="13" y="6" width="22" height="12" fill="#fff" stroke="#777"/><rect x="5" y="16" width="38" height="18" rx="3" fill="url(#gDrive)" stroke="#555"/><rect x="13" y="28" width="22" height="14" fill="#fff" stroke="#777"/><path d="M17 33h14M17 37h10" stroke="#999"/></symbol>
+    <symbol id="i-music" viewBox="0 0 48 48"><circle cx="14" cy="37" r="6" fill="#e2402a"/><circle cx="35" cy="33" r="6" fill="#e2402a"/><path d="M19.5 37V11l21-5v27" stroke="#a42a1a" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4L40 10V24C40 34 32 41 24 44 16 41 8 34 8 24V10Z" fill="url(#gShield)" stroke="#16661a"/><path d="M16 24l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 48 48"><circle cx="24" cy="17" r="9" fill="#7fb2e5" stroke="#2b5fa0"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="#7fb2e5" stroke="#2b5fa0"/></symbol>
+    <symbol id="t-flag" viewBox="0 0 16 16"><path d="M3 1.5v13" stroke="#fff" stroke-width="1.4"/><path d="M3.5 2h9l-2 3 2 3h-9z" fill="#fff"/></symbol>
+    <symbol id="t-net" viewBox="0 0 16 16"><g fill="#fff"><rect x="1" y="11" width="3" height="4"/><rect x="5" y="8" width="3" height="7"/><rect x="9" y="5" width="3" height="10"/><rect x="13" y="2" width="2.5" height="13"/></g></symbol>
+    <symbol id="t-vol" viewBox="0 0 16 16"><path d="M1.5 5.5h3l4-3v11l-4-3h-3z" fill="#fff"/><path d="M10.5 5c1.4 1.6 1.4 4.4 0 6M12.5 3c2.6 2.8 2.6 7.2 0 10" stroke="#fff" stroke-width="1.3" fill="none"/></symbol>
+    <symbol id="t-mute" viewBox="0 0 16 16"><path d="M1.5 5.5h3l4-3v11l-4-3h-3z" fill="#fff"/><path d="M10.5 5.5l4 5M14.5 5.5l-4 5" stroke="#ff6b5a" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ═══ 3D-сцена: монитор, системный блок, клавиатура ═══ -->
+<div id="intro" hidden></div>
+
+<!-- полноэкранные экраны: приветствие, завершение работы, блокировка -->
+<div id="scr"></div>
+
+<!-- ═══ рабочий стол ═══ -->
+<div id="os" hidden>
+  <div id="icons"></div>
+  <div class="gadgets" id="gadgets">
+    <div class="gadget" data-g="cal"><button class="gx" type="button">✕</button><div class="m" id="g-month"></div><div class="d" id="g-day"></div><div class="w" id="g-week"></div></div>
+    <div class="gadget" data-g="clk"><button class="gx" type="button">✕</button>
+      <svg class="clk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#9aa6b5" stroke-width="3"/><g id="ticks"></g>
+        <line id="hh" x1="50" y1="50" x2="50" y2="26" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+        <line id="mm" x1="50" y1="50" x2="50" y2="14" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+        <line id="ss" x1="50" y1="58" x2="50" y2="10" stroke="#d33" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="#d33"/>
+        <text x="50" y="72" font-size="7" text-anchor="middle" fill="#888" font-family="Segoe UI,sans-serif">METLA</text></svg>
+    </div>
+  </div>
+  <div id="wins"></div>
+  <div id="snap"></div>
+  <div id="start"></div>
+  <div id="balloon"></div>
+  <div id="taskbar">
+    <div class="orb" id="orb" data-en-tt="Start" title="Пуск"><svg viewBox="-6 0 106 100"><use href="#winlogo"/></svg></div>
+    <div id="tasks"></div>
+    <div class="tray">
+      <button type="button" class="opt" id="t-up" data-en-tt="Show hidden icons" title="Отображать скрытые значки">▲</button>
+      <button type="button" class="opt" id="t-flag" data-en-tt="Action Center" title="Центр поддержки"><img width="16" height="16" src="icons/16/notification.png" alt=""></button>
+      <button type="button" id="t-net" data-en-tt="Network" title="Сеть"><img width="16" height="16" src="icons/16/network.png" alt=""></button>
+      <button type="button" id="t-vol" data-en-tt="Volume" title="Громкость"><img width="16" height="16" src="icons/16/volume.png" alt=""></button>
+      <button type="button" id="t-theme" data-en-tt="Light / dark theme" title="Светлая / тёмная тема">☾</button>
+      <button type="button" class="lng" id="t-lang" data-en-tt="Language" title="Язык">RU</button>
+      <button type="button" id="clock"></button>
+      <button type="button" class="showdesk" id="t-desk" data-en-tt="Show desktop" title="Показать рабочий стол"></button>
+    </div>
+  </div>
+</div>
+
+<div id="fx"></div>
+<div id="upd"></div>
+<canvas id="saver"></canvas>
+<div id="bsod"></div>
+
+<!-- ═══ содержимое окна «Метла» (сам сайт) ═══ -->
+<div id="metla-src">
+  <div class="cmdbar">
+    <a data-go="download" data-en="Download">Скачать</a>
+    <a data-go="features" data-en="Features">Возможности</a>
+    <a data-go="screens" data-en="Screenshots">Снимки экрана</a>
+    <a data-go="trailer" data-en="Trailer">Трейлер</a>
+    <a data-go="install" data-en="Install">Установка</a>
+    <a data-go="req" data-en="Requirements">Требования</a>
+    <a data-go="help" data-en="Help">Справка</a>
+  </div>
+  <div class="mt">
+    <aside class="side">
+      <div class="side-h" data-en="Metla">Метла</div>
+      <a data-go="download" data-en="Download the program">Скачать программу</a>
+      <a data-go="features" data-en="What Metla can do">Что умеет Метла</a>
+      <a data-go="screens" data-en="Screenshots">Снимки экрана</a>
+      <a data-go="install" data-en="How to install">Как установить</a>
+      <a data-go="help" data-en="Questions and answers">Вопросы и ответы</a>
+      <div class="side-h" data-en="See also">См. также</div>
+      <a href="https://dotnet.microsoft.com/download/dotnet/8.0" target="_blank" rel="noopener">.NET Desktop Runtime 8</a>
+      <a data-lang="toggle" data-en="Русская версия">English version</a>
+      <a href="https://dalink.to/dokkitheone" target="_blank" rel="noopener" data-en="Support the author">Поддержать автора</a>
+      <a data-open="cp" data-en="Control Panel">Панель управления</a>
+    </aside>
+    <section class="content">
+      <h1 id="download" data-en="Metla: disk cleanup and protection">Метла: уборка и защита диска</h1>
+      <p class="lead" data-en="Free up disk space and check your PC for viruses — free and without unnecessary questions.">Освободите место на диске и проверьте компьютер на вирусы — бесплатно и без лишних вопросов.</p>
+      <div class="hero">
+        <img width="128" height="128" src="img/icon.png" alt="">
+        <div>
+          <h2 class="hero-t">Метла 3.0</h2>
+          <div class="sub" data-en="Free program · Russian and English">Бесплатная программа · русский и английский язык</div>
+          <ul>
+            <li data-en="Removes caches and temp files — things programs will recreate anyway">Удаляет кэши и временные файлы — то, что программы создадут заново</li>
+            <li data-en="Shows what takes up space and finds duplicates">Показывает, что занимает место, и находит дубликаты</li>
+            <li data-en="Scans for viruses with the Windows Defender engine">Проверяет на вирусы движком Защитника Windows</li>
+            <li data-en="Never touches documents, game saves or Minecraft worlds">Не трогает документы, сохранения игр и миры Minecraft</li>
+          </ul>
+          <a class="btn big" href="Metla-Setup.zip" download><span class="dl">&#11015;</span><span data-en="Download Metla">Скачать Метлу</span></a>
+          <a class="btn big" href="https://dalink.to/dokkitheone" target="_blank" rel="noopener"><span data-en="♥ Support the author">♥ Поддержать автора</span></a>
+          <div class="meta" data-en="Metla-Setup.zip · 0.4 MB · for Windows 10 and 11. Metla is free — support helps release updates.">Metla-Setup.zip · 0,4 МБ · для Windows 10 и 11. Метла бесплатна — поддержка помогает выпускать обновления.</div>
+        </div>
+        <div class="thumb" data-src="img/clean.png"><img width="1104" height="681" src="img/clean.png" alt="Метла"></div>
+      </div>
+
+      <h2 id="features" data-en="What Metla can do">Что умеет Метла</h2>
+      <div class="cats">
+        <div class="cat" data-src="img/clean.png">
+          <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="28" rx="3" fill="url(#gScr)" stroke="#124f8f"/><rect x="18" y="38" width="12" height="4" fill="#5a6f88"/><path d="M14 30 L26 16 L34 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          <div><b data-en="Cleanup">Очистка</b><span data-en="Temp files, browser and game caches, GPU shaders, driver installer leftovers — more than 40 categories. Quick, Normal and Deep presets.">Временные файлы, кэши браузеров и игр, шейдеры видеокарты, остатки установщиков драйверов — больше 40 категорий. Наборы «Быстрый», «Обычный», «Глубокий».</span></div>
+        </div>
+        <div class="cat" data-src="img/analyze.png">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e9eef5" stroke="#6b7f99"/><path d="M24 24 L24 6 A18 18 0 0 1 40 30 Z" fill="#2f9a2f"/><path d="M24 24 L40 30 A18 18 0 0 1 14 39 Z" fill="#f0a020"/></svg>
+          <div><b data-en="Disk analysis">Анализ диска</b><span data-en="Which folders and files take up space, old large files, empty folders, CSV export.">Какие папки и файлы занимают место, старые крупные файлы, пустые папки, экспорт в CSV.</span></div>
+        </div>
+        <div class="cat" data-src="img/analyze.png">
+          <svg viewBox="0 0 48 48"><rect x="8" y="6" width="22" height="28" fill="#fff" stroke="#7a8da6"/><rect x="18" y="14" width="22" height="28" fill="#fffbe3" stroke="#b39b3b"/><path d="M23 24h12M23 29h12M23 34h8" stroke="#b39b3b" stroke-width="2"/></svg>
+          <div><b data-en="Duplicates">Дубликаты</b><span data-en="Identical files by content. You choose which copy to keep.">Одинаковые файлы по содержимому. Сами выберите, какую копию оставить.</span></div>
+        </div>
+        <div class="cat" data-src="img/programs.png">
+          <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="2" fill="#f4f7fb" stroke="#6b7f99"/><rect x="6" y="10" width="36" height="7" fill="#3d7fd0"/><rect x="11" y="22" width="8" height="8" fill="#2f9a2f"/><rect x="21" y="22" width="8" height="8" fill="#d9472b"/><rect x="31" y="22" width="6" height="8" fill="#f0a020"/></svg>
+          <div><b data-en="Programs">Программы</b><span data-en="What you haven't launched in months, which drive it's on and how big it is.">Что вы не запускали месяцами, на каком диске лежит и сколько весит.</span></div>
+        </div>
+        <div class="cat" data-src="img/protect.png">
+          <svg viewBox="0 0 48 48"><use href="#i-shield"/></svg>
+          <div><b data-en="Protection">Защита</b><span data-en="AMSI scanning, startup, services, processes, launch hijacks, hosts file, archives, quarantine and VirusTotal.">Проверка через AMSI, автозагрузка, службы, процессы, перехваты запуска, файл hosts, архивы, карантин и VirusTotal.</span></div>
+        </div>
+        <div class="cat" data-src="img/clean-en.png">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#fff" stroke="#6b7f99" stroke-width="2"/><path d="M24 12 V24 L32 28" stroke="#1c6fc4" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          <div><b data-en="On schedule">По расписанию</b><span data-en="Quiet cleanup every Sunday, cleanup history, restore point before deleting.">Тихая очистка каждое воскресенье, история очисток, точка восстановления перед удалением.</span></div>
+        </div>
+      </div>
+
+      <h2 id="screens" data-en="Screenshots">Снимки экрана</h2>
+      <div class="shots">
+        <figure data-src="img/analyze.png"><img width="1104" height="681" src="img/analyze.png" alt=""><figcaption data-en="Disk analysis">Анализ диска</figcaption></figure>
+        <figure data-src="img/programs.png"><img width="1104" height="681" src="img/programs.png" alt=""><figcaption data-en="Programs (dark theme)">Программы (тёмная тема)</figcaption></figure>
+        <figure data-src="img/protect.png"><img width="1104" height="681" src="img/protect.png" alt=""><figcaption data-en="Protection">Защита</figcaption></figure>
+        <figure data-src="img/clean-en.png"><img width="1104" height="681" src="img/clean-en.png" alt=""><figcaption>English</figcaption></figure>
+      </div>
+
+      <h2 id="trailer" data-en="Trailer">Трейлер</h2>
+      <video src="trailer/trailer.mp4" poster="trailer/poster.jpg" controls preload="none" playsinline style="display:block;width:100%;max-width:720px;border:1px solid #a7bcd6;background:#000"></video>
+
+      <h2 id="install" data-en="How to install">Как установить</h2>
+      <div class="wizard">
+        <div class="head"><b data-en="Metla Setup Wizard">Мастер установки Метлы</b><br><span data-en="Takes less than a minute. No admin rights needed.">Займёт меньше минуты. Права администратора не нужны.</span></div>
+        <ol>
+          <li data-en="Download &lt;b&gt;Metla-Setup.zip&lt;/b&gt; and extract it (right-click → “Extract All”).">Скачайте <b>Metla-Setup.zip</b> и распакуйте (правый щелчок → «Извлечь всё»).</li>
+          <li data-en="Run &lt;b&gt;Metla-Setup.exe&lt;/b&gt;.">Запустите <b>Metla-Setup.exe</b>.</li>
+          <li data-en="A shortcut appears on the desktop and in the Start menu. To remove — Settings → Apps.">Ярлык появится на рабочем столе и в меню «Пуск». Удалить — «Параметры → Приложения».</li>
+        </ol>
+        <div class="foot">
+          <button class="btn" type="button" data-go="download" data-en="&lt; Back">&lt; Назад</button>
+          <a class="btn def" href="Metla-Setup.zip" download data-en="Download &gt;">Скачать &gt;</a>
+          <button class="btn" type="button" data-act="cancel-setup" data-en="Cancel">Отмена</button>
+        </div>
+      </div>
+      <div class="info"><span class="ii">i</span><div data-en="Windows SmartScreen may warn about an “unknown publisher” — this happens with every new program without a paid signature. Click &lt;b&gt;“More info” → “Run anyway”&lt;/b&gt;.">Windows SmartScreen может предупредить о «неизвестном издателе» — так бывает со всеми новыми программами без платной подписи. Нажмите <b>«Подробнее» → «Выполнить в любом случае»</b>.</div></div>
+
+      <h2 id="req" data-en="System requirements">Системные требования</h2>
+      <table>
+        <tr><td data-en="Operating system">Операционная система</td><td data-en="Windows 10 or 11, 64-bit">Windows 10 или 11, 64-разрядная</td></tr>
+        <tr><td data-en="Components">Компоненты</td><td data-en=".NET Desktop Runtime 8 — the installer will tell you if it's missing">.NET Desktop Runtime 8 — установщик подскажет, если его нет</td></tr>
+        <tr><td data-en="Disk space">Место на диске</td><td data-en="2 MB">2 МБ</td></tr>
+        <tr><td data-en="Antivirus">Антивирус</td><td data-en="Windows Defender or any antivirus with AMSI support">Защитник Windows или любой антивирус с поддержкой AMSI</td></tr>
+        <tr><td data-en="Price">Стоимость</td><td data-en="Free">Бесплатно</td></tr>
+      </table>
+
+      <h2 id="help" data-en="Help and Support">Справка и поддержка</h2>
+      <details><summary data-en="Won't Metla delete something important?">Не удалит ли Метла что-нибудь нужное?</summary><p data-en="Only caches and temporary files are removed. System folders, your profile, documents, game saves and Minecraft worlds are protected. Before cleaning you can open the file list of every category and create a restore point.">Удаляются только кэши и временные файлы. Системные папки, профиль, документы, сохранения игр и миры Minecraft защищены. Перед очисткой можно открыть список файлов каждой категории и создать точку восстановления.</p></details>
+      <details><summary data-en="Is it a full antivirus?">Это полноценный антивирус?</summary><p data-en="It has no virus database of its own: files are scanned by the engine already installed in Windows (usually Defender) through the official AMSI interface. Metla adds a clear check of startup, services, processes, launch hijacks, shortcuts and the hosts file.">Своих вирусных баз нет: файлы проверяет движок, уже установленный в Windows (обычно Защитник), через официальный интерфейс AMSI. Метла добавляет наглядную проверку автозагрузки, служб, процессов, перехватов запуска, ярлыков и файла hosts.</p></details>
+      <details><summary data-en="Why do some items ask for admin rights?">Зачем некоторые пункты просят права администратора?</summary><p data-en="System folders (Windows\Temp, update cache, logs) are closed to regular users. Restart Metla via “File → Restart as administrator”.">Системные папки (Windows\Temp, кэш обновлений, журналы) закрыты для обычного пользователя. Перезапустите Метлу через «Файл → Перезапустить от администратора».</p></details>
+      <details><summary data-en="How do I uninstall Metla?">Как удалить Метлу?</summary><p data-en="“Settings → Apps → Metla → Uninstall”. Shortcuts, the schedule and the Explorer menu item are removed; the program asks separately about quarantine and settings.">«Параметры → Приложения → Метла → Удалить». Ярлыки, расписание и пункт меню проводника будут убраны, про карантин и настройки программа спросит отдельно.</p></details>
+      <details><summary data-en="Why is this site a Windows 7 desktop?">Почему сайт выглядит как Windows 7?</summary><p data-en="Because it was the best desktop ever, and a broom needs a place to sweep. Everything here works: windows, Start menu, Notepad, Calculator, Mines, Paint, command prompt… and there are a few secrets.">Потому что это был лучший рабочий стол, а Метле нужно где-то подметать. Здесь всё работает: окна, меню «Пуск», Блокнот, Калькулятор, Мины, Рисовалка, командная строка… и есть пара секретов.</p></details>
+    </section>
+  </div>
+  <div class="status"><span data-en="Items: 6">Элементов: 6</span><span data-en="Metla-Setup.zip — 0.4 MB">Metla-Setup.zip — 0,4 МБ</span><span data-en="Free">Бесплатно</span></div>
+</div>
+
+<script src="w7.js?v=12"></script>
+
+<!-- Firebase Analytics: посещения и скачивания -->
+<script type="module">
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const { getAnalytics, logEvent } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js");
+    const app = initializeApp({
+      apiKey: "AIzaSyA9gOeoZECMHhr-1Fi0pbgnr2bw5LMJR_I",
+      authDomain: "metla-cleaners.firebaseapp.com",
+      projectId: "metla-cleaners",
+      storageBucket: "metla-cleaners.firebasestorage.app",
+      messagingSenderId: "604907278126",
+      appId: "1:604907278126:web:24f77878b1a7eb003974bf",
+      measurementId: "G-C0CXVQSR55",
+    });
+    const analytics = getAnalytics(app);
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href$="Metla-Setup.zip"]');
+      if (a) logEvent(analytics, 'download_installer', { file: 'Metla-Setup.zip', lang: document.documentElement.lang });
+    }, true);
+  } catch (e) { /* аналитика необязательна */ }
+</script>
+</body>
+</html>

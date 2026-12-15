@@ -1,0 +1,26 @@
+Звуки сайта / Site sounds — Freesound.org, лицензия CC0 1.0 (общественное достояние)
+
+crt.mp3, crtoff.mp3 — "CRT TV Switches On" by Fission9 — https://freesound.org/s/693860/
+hdd.mp3            — "Old desktop pc booting" by 607freesound — https://freesound.org/s/550456/
+chime.mp3          — "Computer Chimes - Notification" by marlonnnnnn — https://freesound.org/s/351879/
+click.mp3          — "Mouse Click Sound" by Pixeliota — https://freesound.org/s/678248/
+switch.mp3         — "Switch Flip #1" by IanStarGem — https://freesound.org/s/278205/
+beep.mp3           — "negativebeep.wav" by Splashdust — https://freesound.org/s/67454/
+ding.mp3           — "Pop-up/notification.wav" by GabrielAraujo — https://freesound.org/s/242502/
+pop.mp3            — "Message Receive" by Froey_ — https://freesound.org/s/760369/
+crumple.mp3        — "Crumpling Paper" by OwlStorm — https://freesound.org/s/151231/
+
+Текстуры / Textures — Poly Haven, CC0: wood_table_001, painted_plaster_wall — https://polyhaven.com
+
+Обои / Wallpapers — Poly Haven HDRI, CC0 1.0 (кадры из панорам):
+  default.jpg — qwantani, Greg Zaal — https://polyhaven.com/a/qwantani
+  hills.jpg   — hilly_terrain_01, Sergej Majboroda — https://polyhaven.com/a/hilly_terrain_01
+  sunset.jpg  — umhlanga_sunrise, Greg Zaal — https://polyhaven.com/a/umhlanga_sunrise
+  night.jpg   — rogland_clear_night, Greg Zaal — https://polyhaven.com/a/rogland_clear_night
+  extra.jpg   — alps_field, Andreas Mischok — https://polyhaven.com/a/alps_field
+
+Иконки / Icons — Tango Desktop Project, Public Domain — https://github.com/stephenc/tango-icon-theme
+Текстура пластика / Plastic texture — ambientCG Plastic013A, CC0 — https://ambientcg.com
+Иконка Мин / Mines icon — GNOME Mines 3.10 (gnome-mines.png), GPL-2.0, The GNOME Project — https://gitlab.gnome.org/GNOME/gnome-mines
+Иконка видео / Video icon — Tango Desktop Project, Public Domain
+Music: "Perspire (Loop)" by JapanYoshiTheGamer - https://freesound.org/people/JapanYoshiTheGamer/sounds/713517/ - CC0 1.0 (Public Domain Dedication)

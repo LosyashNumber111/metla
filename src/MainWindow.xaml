@@ -1,0 +1,57 @@
+<Window x:Class="Metla.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Метла" Width="1120" Height="720" MinWidth="900" MinHeight="560"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Fg}"
+        FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display"
+        Icon="metla.ico">
+  <DockPanel x:Name="Root" Background="{DynamicResource Bg}">
+    <Menu DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+      <MenuItem Header="_Файл">
+        <MenuItem x:Name="MenuAdmin" Header="Перезапустить от администратора" Click="Admin_Click"/>
+        <MenuItem Header="Проверить файл или папку на вирусы…" Click="ScanFile_Click"/>
+        <MenuItem Header="Создать ярлык на рабочем столе" Click="Shortcut_Click"/>
+        <MenuItem Header="Открыть папку программы" Click="AppFolder_Click"/>
+        <Separator/>
+        <MenuItem x:Name="MenuAlwaysAdmin" Header="Всегда запускать от администратора" IsCheckable="True" Click="Startup_Click"/>
+        <MenuItem x:Name="MenuAutostart" Header="Запускать вместе с Windows (в трей)" IsCheckable="True" Click="Startup_Click"/>
+        <MenuItem x:Name="MenuTray" Header="Сворачивать в трей при закрытии" IsCheckable="True" Click="Tray_Click"/>
+        <Separator/>
+        <MenuItem Header="Выход" InputGestureText="Alt+F4" Click="Exit_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Вид">
+        <MenuItem x:Name="ThemeSystem" Header="Тема как в Windows" IsCheckable="True" Click="Theme_Click" Tag="System"/>
+        <MenuItem x:Name="ThemeLight" Header="Светлая тема" IsCheckable="True" Click="Theme_Click" Tag="Light"/>
+        <MenuItem x:Name="ThemeDark" Header="Тёмная тема" IsCheckable="True" Click="Theme_Click" Tag="Dark"/>
+        <Separator/>
+        <MenuItem x:Name="LangRu" Header="Русский" IsCheckable="True" Click="Lang_Click" Tag="ru"/>
+        <MenuItem x:Name="LangEn" Header="English" IsCheckable="True" Click="Lang_Click" Tag="en"/>
+        <Separator/>
+        <MenuItem Header="Обновить" InputGestureText="F5" Click="RefreshDrives_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Справка">
+        <MenuItem Header="Безопасность Windows" Click="Defender_Click"/>
+        <MenuItem Header="Горячие клавиши" Click="Keys_Click"/>
+        <MenuItem Header="О программе" Click="About_Click"/>
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Toolbar}" BorderBrush="{DynamicResource LineStrong}" BorderThickness="0,1,0,0">
+      <DockPanel Margin="8,3">
+        <TextBlock x:Name="ModeText" DockPanel.Dock="Right" Foreground="{DynamicResource Muted}" Margin="14,0,0,0"/>
+        <StackPanel x:Name="DrivesPanel" DockPanel.Dock="Right" Orientation="Horizontal"/>
+        <TextBlock x:Name="StatusText" Text="Готово" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </Border>
+
+    <TabControl x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+      <TabItem Header="Очистка" Tag="clean"/>
+      <TabItem Header="Анализ диска" Tag="analyze"/>
+      <TabItem Header="Дубликаты" Tag="dups"/>
+      <TabItem Header="Программы" Tag="programs"/>
+      <TabItem Header="Защита" Tag="protect"/>
+      <TabItem Header="Сервис" Tag="tools"/>
+    </TabControl>
+  </DockPanel>
+</Window>

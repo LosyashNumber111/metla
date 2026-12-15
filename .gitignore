@@ -1,0 +1,34 @@
+﻿# сборки
+bin/
+obj/
+out/
+app/
+*.exe
+!installer/*.ps1
+
+# Android: ключ подписи и пароли — НИКОГДА не публиковать
+android/keystore/
+android/build/
+*.p12
+*.jks
+*.keystore
+keystore.properties
+
+# готовые архивы — лежат в GitHub Releases
+docs/*.zip
+docs/*.tar.gz
+docs/*.apk
+
+# исходники трейлера: скачанные панорамы и кадры (большие, восстанавливаются render.py)
+trailer_src/bg/dl/
+trailer_src/dl_music/
+trailer_src/frames/
+
+# служебное
+portfolio/
+.firebase/
+.claude/
+.vs/
+.idea/
+*.user
+*.suo

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Metla</AssemblyName>
+    <RootNamespace>Metla</RootNamespace>
+    <Version>1.0.0</Version>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <!-- Бэкенды платформ (X11, D-Bus, macOS) не обрезаем: проверить их после обрезки на Windows нельзя -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Avalonia.X11" />
+    <TrimmerRootAssembly Include="Avalonia.FreeDesktop" />
+    <TrimmerRootAssembly Include="Avalonia.Native" />
+    <TrimmerRootAssembly Include="Tmds.DBus.Protocol" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.1.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.1.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.5" />
+  </ItemGroup>
+</Project>

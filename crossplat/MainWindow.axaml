@@ -1,0 +1,443 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Metla.Core"
+        x:Class="Metla.MainWindow"
+        Title="Метла" Width="1120" Height="720" MinWidth="900" MinHeight="560"
+        Icon="/Assets/icon.png" WindowStartupLocation="CenterScreen">
+  <!-- Разметка повторяет Windows-версию: меню, полоса вкладок, панель инструментов над таблицей, нижняя полоса страницы, строка состояния с дисками -->
+  <DockPanel x:Name="Root">
+    <Menu DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+      <MenuItem Header="Файл">
+        <MenuItem x:Name="ClamMenu" Header="Проверить папку ClamAV…" Click="OnClam"/>
+        <MenuItem Header="Открыть папку данных Метлы" Click="OnDataFolder"/>
+        <Separator/>
+        <MenuItem Header="Выход" Click="OnExit"/>
+      </MenuItem>
+      <MenuItem Header="Вид">
+        <MenuItem x:Name="LangRu" Header="Русский" ToggleType="CheckBox" Tag="ru" Click="OnLang"/>
+        <MenuItem x:Name="LangEn" Header="English" ToggleType="CheckBox" Tag="en" Click="OnLang"/>
+        <Separator/>
+        <MenuItem Header="Обновить" Click="OnRefreshDrives"/>
+      </MenuItem>
+      <MenuItem Header="Справка">
+        <MenuItem Header="Сайт программы" Click="OnSite"/>
+        <MenuItem Header="Поддержать автора" Click="OnDonate"/>
+        <MenuItem Header="О программе" Click="OnAbout"/>
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Toolbar}" BorderBrush="{DynamicResource LineStrong}" BorderThickness="0,1,0,0">
+      <DockPanel Margin="8,3">
+        <TextBlock x:Name="ModeText" DockPanel.Dock="Right" Classes="muted" Margin="14,0,0,0"/>
+        <StackPanel x:Name="DrivesPanel" DockPanel.Dock="Right" Orientation="Horizontal"/>
+        <Button x:Name="CancelBtn" DockPanel.Dock="Right" Theme="{StaticResource Quiet}" Content="Отмена" IsVisible="False" Click="OnCancel" Margin="8,0,14,0"/>
+        <ProgressBar x:Name="Busy" DockPanel.Dock="Right" IsIndeterminate="True" Width="120" IsVisible="False" Margin="8,0,0,0"/>
+        <TextBlock x:Name="Status" Text="Готово" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </Border>
+
+    <TabControl x:Name="Tabs">
+      <!-- ── Очистка -->
+      <TabItem Header="Очистка">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel LastChildFill="False">
+              <Button Classes="tool" Content="Анализ" Click="OnCleanScan" ToolTip.Tip="Пересчитать, сколько места занимает мусор"/>
+              <Button x:Name="CleanBtn" Classes="primary" Content="Очистить" Click="OnClean" Margin="4,0,0,0"/>
+              <Border Classes="vsep"/>
+              <TextBlock Text="Набор:" VerticalAlignment="Center" Margin="2,0,4,0"/>
+              <Button Classes="tool" Content="Быстрый" Tag="quick" Click="OnPreset" ToolTip.Tip="Кэши браузеров и журналы — самое безопасное"/>
+              <Button Classes="tool" Content="Обычный" Tag="normal" Click="OnPreset" ToolTip.Tip="Рекомендуемый набор"/>
+              <Button Classes="tool" Content="Глубокий" Tag="deep" Click="OnPreset" ToolTip.Tip="Плюс кэши разработчика и программ"/>
+              <Button Classes="tool" Content="Снять всё" Tag="none" Click="OnPreset"/>
+              <Border Classes="vsep"/>
+              <CheckBox x:Name="Permanent" Content="Кэши — безвозвратно" Margin="4,0,0,0"
+                        ToolTip.Tip="Кэши удалять сразу, а не перемещать в Корзину. Журналы всё равно попадают в Корзину."/>
+              <CheckBox x:Name="AllowAdmin" Content="Пункты администратора" Margin="10,0,0,0"
+                        ToolTip.Tip="Разрешить пункты, для которых система спросит пароль администратора"/>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,4,0">
+                <TextBlock Text="Выбрано:" Classes="muted" Margin="0,0,6,0"/>
+                <TextBlock x:Name="CleanSummary" Text="—" Classes="strong"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <TextBlock x:Name="CleanHint" Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Text="Удаляются только кэши, журналы и временные файлы. Двойной щелчок по строке — список файлов."/>
+          </Border>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="26,250,*,90,90" Margin="6,0,18,0">
+                  <TextBlock Grid.Column="1" Text="Что"/>
+                  <TextBlock Grid.Column="2" Text="Подробности"/>
+                  <TextBlock Grid.Column="3" Text="Файлов" HorizontalAlignment="Right"/>
+                  <TextBlock Grid.Column="4" Text="Размер" HorizontalAlignment="Right"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="CleanList" DoubleTapped="OnCleanPreview">
+                <ListBox.DataTemplates>
+                  <DataTemplate x:DataType="c:CleanGroup">
+                    <Border Classes="grouphead">
+                      <Grid ColumnDefinitions="*,90">
+                        <CheckBox IsThreeState="True" IsChecked="{Binding AllOn}">
+                          <TextBlock Text="{Binding Name}" Classes="strong"/>
+                        </CheckBox>
+                        <TextBlock Grid.Column="1" Text="{Binding TotalText}" Classes="strong" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                  <DataTemplate x:DataType="c:CleanItem">
+                    <Grid Classes="row" ColumnDefinitions="26,250,*,90,90" Margin="6,3" Background="Transparent" ToolTip.Tip="{Binding RootsTip}">
+                      <CheckBox IsChecked="{Binding On}" Margin="12,0,0,0"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="6,0,8,0"/>
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" ClipToBounds="True">
+                        <TextBlock Text="{Binding Note}" Classes="muted" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Badge}" Classes="warn" Margin="10,0,0,0" IsVisible="{Binding HasBadge}"/>
+                        <TextBlock Text="{Binding Status}" Classes="good" Margin="10,0,0,0"/>
+                      </StackPanel>
+                      <TextBlock Grid.Column="3" Text="{Binding FilesText}" Classes="muted" HorizontalAlignment="Right"/>
+                      <TextBlock Grid.Column="4" Text="{Binding SizeText}" Classes.faint="{Binding IsEmpty}" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.DataTemplates>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Анализ диска -->
+      <TabItem Header="Анализ диска">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel>
+              <TextBlock Text="Папка:" VerticalAlignment="Center" Margin="2,0,6,0"/>
+              <Button DockPanel.Dock="Right" Classes="tool" Content="↑ Вверх" Click="OnDiskUp"/>
+              <Border DockPanel.Dock="Right" Classes="vsep"/>
+              <Button DockPanel.Dock="Right" Classes="primary" Content="Сканировать" Click="OnDiskScan"/>
+              <Button DockPanel.Dock="Right" Content="..." Padding="7,3" Tag="DiskRoot" Click="OnPickFolder" Margin="4,0,6,0" ToolTip.Tip="Выбрать папку"/>
+              <TextBox x:Name="DiskRoot"/>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="В Корзину" Click="OnDiskTrash" Margin="6,0,0,0"/>
+              <Button DockPanel.Dock="Right" Content="Показать в файловом менеджере" Click="OnDiskReveal"/>
+              <TextBlock Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                         Text="Двойной щелчок по папке открывает её. Показаны самые крупные папки и файлы."/>
+            </DockPanel>
+          </Border>
+          <TextBlock DockPanel.Dock="Top" x:Name="DiskPath" Classes="strong" Margin="10,9,10,0" TextTrimming="CharacterEllipsis"/>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="*,90,140" Margin="8,0,18,0">
+                  <TextBlock Text="Имя"/>
+                  <TextBlock Grid.Column="1" Text="Размер" HorizontalAlignment="Right"/>
+                  <TextBlock Grid.Column="2" Text="%" Margin="14,0,0,0"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="DiskList" DoubleTapped="OnDiskOpen">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="c:FileRow">
+                    <Grid Classes="row" ColumnDefinitions="14,*,90,140" Margin="8,3">
+                      <TextBlock Text="{Binding Icon}" Classes="muted"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Name}"/>
+                      <TextBlock Grid.Column="2" Text="{Binding SizeText}" HorizontalAlignment="Right"/>
+                      <Grid Grid.Column="3" ColumnDefinitions="62,*" Margin="14,0,8,0">
+                        <ProgressBar Value="{Binding Percent}" Maximum="100" Height="12" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding PercentText}" Classes="muted" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Дубликаты -->
+      <TabItem Header="Дубликаты">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel>
+              <TextBlock Text="Папка:" VerticalAlignment="Center" Margin="2,0,6,0"/>
+              <Button DockPanel.Dock="Right" Classes="primary" Content="Найти" Click="OnDupScan" Margin="6,0,0,0"/>
+              <Border DockPanel.Dock="Right" Classes="vsep"/>
+              <TextBlock DockPanel.Dock="Right" Text="МБ" VerticalAlignment="Center" Margin="6,0,0,0"/>
+              <TextBox DockPanel.Dock="Right" x:Name="DupMin" Text="1" Width="42" TextAlignment="Right"/>
+              <TextBlock DockPanel.Dock="Right" Text="от" VerticalAlignment="Center" Margin="10,0,6,0"/>
+              <Button DockPanel.Dock="Right" Content="..." Padding="7,3" Tag="DupRoot" Click="OnPickFolder" Margin="4,0,0,0" ToolTip.Tip="Выбрать папку"/>
+              <TextBox x:Name="DupRoot"/>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <DockPanel LastChildFill="False">
+              <TextBlock Text="Оставлять:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+              <RadioButton x:Name="DupNewest" Theme="{StaticResource Chip}" GroupName="keep" Content="самую новую" Tag="newest" Click="OnDupKeep"/>
+              <RadioButton x:Name="DupOldest" Theme="{StaticResource Chip}" GroupName="keep" Content="самую старую" Tag="oldest" Click="OnDupKeep"/>
+              <Button Content="Показать в файловом менеджере" Click="OnDupReveal" Margin="8,0,0,0"/>
+              <Button DockPanel.Dock="Right" Content="Отмеченные — в Корзину" Click="OnDupTrash"/>
+            </DockPanel>
+          </Border>
+          <TextBlock DockPanel.Dock="Top" x:Name="DupSummary" Classes="muted" Margin="10,9,10,0" TextTrimming="CharacterEllipsis"
+                     Text="Сравнение: размер → начало файла → полный SHA-256. Системные папки, Library и пакеты библиотек (Фото, Музыка) пропускаются."/>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="26,220,*,100,90" Margin="6,0,18,0">
+                  <TextBlock Grid.Column="1" Text="Имя"/>
+                  <TextBlock Grid.Column="2" Text="Папка"/>
+                  <TextBlock Grid.Column="3" Text="Изменён"/>
+                  <TextBlock Grid.Column="4" Text="Размер" HorizontalAlignment="Right"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="DupList">
+                <ListBox.DataTemplates>
+                  <DataTemplate x:DataType="c:GroupRow">
+                    <Border Classes="grouphead"><TextBlock Text="{Binding Title}" Classes="strong" TextTrimming="CharacterEllipsis"/></Border>
+                  </DataTemplate>
+                  <DataTemplate x:DataType="c:FileRow">
+                    <Grid Classes="row" ColumnDefinitions="26,220,*,100,90" Margin="6,3">
+                      <CheckBox IsChecked="{Binding Marked}" Margin="4,0,0,0"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Folder}" Classes="muted" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="3" Text="{Binding DateText}"/>
+                      <TextBlock Grid.Column="4" Text="{Binding SizeText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.DataTemplates>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Большие и старые -->
+      <TabItem Header="Большие и старые">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel LastChildFill="False">
+              <Button Classes="primary" Content="Найти в домашней папке" Click="OnBigScan"/>
+              <TextBlock DockPanel.Dock="Right" x:Name="BigSummary" Classes="muted" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Отмеченные — в Корзину" Click="OnBigTrash" Margin="6,0,0,0"/>
+              <Button DockPanel.Dock="Right" Content="Показать в файловом менеджере" Click="OnBigReveal"/>
+              <TextBlock Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                         Text="Файлы больше 100 МБ и файлы от 1 МБ, которые не открывались больше года. Ничего не отмечено заранее."/>
+            </DockPanel>
+          </Border>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="26,220,*,190,90,90" Margin="6,0,18,0">
+                  <TextBlock Grid.Column="1" Text="Имя"/>
+                  <TextBlock Grid.Column="2" Text="Папка"/>
+                  <TextBlock Grid.Column="3" Text="Причина"/>
+                  <TextBlock Grid.Column="4" Text="Изменён"/>
+                  <TextBlock Grid.Column="5" Text="Размер" HorizontalAlignment="Right"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="BigList">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="c:FileRow">
+                    <Grid Classes="row" ColumnDefinitions="26,220,*,190,90,90" Margin="6,3">
+                      <CheckBox IsChecked="{Binding Marked}" Margin="4,0,0,0"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Name}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Folder}" Classes="muted" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="3" Text="{Binding Info}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="4" Text="{Binding DateText}"/>
+                      <TextBlock Grid.Column="5" Text="{Binding SizeText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Автозагрузка и безопасность -->
+      <TabItem Header="Автозагрузка и безопасность">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel LastChildFill="False">
+              <Button Classes="primary" Content="Проверить" Click="OnSecScan"/>
+              <Button x:Name="ClamBtn" Classes="tool" Content="Проверить папку ClamAV…" Click="OnClam" Margin="4,0,0,0"/>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Content="Отключить автозапуск" Click="OnSecDisable" Margin="6,0,0,0"/>
+              <Button DockPanel.Dock="Right" Content="Показать в файловом менеджере" Click="OnSecReveal"/>
+              <TextBlock Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                         Text="Метла ничего не удаляет сама. «Отключить» переносит файл автозапуска в резервную папку — его можно вернуть."/>
+            </DockPanel>
+          </Border>
+          <TextBlock DockPanel.Dock="Top" x:Name="ClamHint" Classes="muted" Margin="10,9,10,0" TextWrapping="Wrap"/>
+          <Border DockPanel.Dock="Bottom" Classes="grid" Height="128" Margin="10,0,10,8">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <DockPanel Margin="8,0">
+                  <Button DockPanel.Dock="Right" Theme="{StaticResource Quiet}" Content="Вернуть выбранную" Click="OnRestore"/>
+                  <TextBlock Text="Отключённые записи (можно вернуть)"/>
+                </DockPanel>
+              </Border>
+              <ListBox x:Name="DisabledList">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="c:Disabled">
+                    <Grid Classes="row" Margin="8,3"><TextBlock Text="{Binding Title}"/></Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="110,150,200,*,*" Margin="8,0,18,0">
+                  <TextBlock Text="Оценка"/>
+                  <TextBlock Grid.Column="1" Text="Тип"/>
+                  <TextBlock Grid.Column="2" Text="Имя"/>
+                  <TextBlock Grid.Column="3" Text="Причина"/>
+                  <TextBlock Grid.Column="4" Text="Команда"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="SecList">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="c:SecItem">
+                    <Grid Classes="row" ColumnDefinitions="110,150,200,*,*" Margin="8,3" Background="Transparent" ToolTip.Tip="{Binding Path}">
+                      <TextBlock Text="{Binding LevelText}" Classes.warn="{Binding IsBad}" Classes.faint="{Binding IsPlain}"/>
+                      <TextBlock Grid.Column="1" Text="{Binding SourceText}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Title}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="3" Text="{Binding ReasonText}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="4" Text="{Binding Command}" Classes="muted"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Сеть -->
+      <TabItem Header="Сеть">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Classes="toolstrip">
+            <DockPanel LastChildFill="False">
+              <Button Classes="primary" Content="Обновить" Click="OnNet"/>
+              <TextBlock DockPanel.Dock="Right" x:Name="NetSummary" Classes="muted" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            </DockPanel>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <TextBlock Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Text="Отмечаются порты майнинг-пулов, Tor и IRC — это только подсказка. Процессы других пользователей видны только с правами root."/>
+          </Border>
+          <Border Classes="grid">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Classes="head">
+                <Grid ColumnDefinitions="200,60,190,*,110,150" Margin="8,0,18,0">
+                  <TextBlock Text="Процесс"/>
+                  <TextBlock Grid.Column="1" Text="Прот."/>
+                  <TextBlock Grid.Column="2" Text="Локальный адрес"/>
+                  <TextBlock Grid.Column="3" Text="Удалённый адрес"/>
+                  <TextBlock Grid.Column="4" Text="Состояние"/>
+                  <TextBlock Grid.Column="5" Text="Отметка"/>
+                </Grid>
+              </Border>
+              <ListBox x:Name="NetList">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="c:Conn">
+                    <Grid Classes="row" ColumnDefinitions="200,60,190,*,110,150" Margin="8,3">
+                      <TextBlock Text="{Binding Title}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Proto}" Classes="muted"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Local}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="3" Text="{Binding Remote}" Margin="0,0,8,0"/>
+                      <TextBlock Grid.Column="4" Text="{Binding State}" Classes="muted"/>
+                      <TextBlock Grid.Column="5" Text="{Binding LevelText}" Classes.warn="{Binding Flagged}"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- ── Настройки (вид как у вкладки «Сервис» Windows-версии) -->
+      <TabItem Header="Настройки">
+        <DockPanel>
+          <Border DockPanel.Dock="Bottom" Classes="footer">
+            <TextBlock x:Name="AboutFooter" Classes="muted" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </Border>
+          <Border Classes="grid">
+            <ScrollViewer>
+              <StackPanel>
+                <Border Classes="grouphead"><TextBlock Text="Внешний вид" Classes="strong"/></Border>
+                <Border Classes="setrow">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                      <RadioButton x:Name="LangRuOpt" Theme="{StaticResource Chip}" GroupName="lang" Content="Русский" Tag="ru" Click="OnLang"/>
+                      <RadioButton x:Name="LangEnOpt" Theme="{StaticResource Chip}" GroupName="lang" Content="English" Tag="en" Click="OnLang"/>
+                    </StackPanel>
+                    <StackPanel>
+                      <TextBlock Text="Язык интерфейса"/>
+                      <TextBlock x:Name="LangNote" Classes="muted" Text="Меняется после перезапуска Метлы."/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+                <Border Classes="setrow">
+                  <StackPanel>
+                    <TextBlock Text="Тема оформления"/>
+                    <TextBlock Classes="muted" Text="Светлая или тёмная — как в системе."/>
+                  </StackPanel>
+                </Border>
+                <Border Classes="grouphead"><TextBlock Text="Исключения" Classes="strong"/></Border>
+                <Border Classes="setrow">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top" Spacing="6" Margin="12,0,0,0">
+                      <Button Content="Добавить…" Click="OnExclAdd" HorizontalAlignment="Stretch" MinWidth="110"/>
+                      <Button Content="Убрать" Click="OnExclRemove" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                      <StackPanel>
+                        <TextBlock Text="Папки, которые Метла не трогает"/>
+                        <TextBlock Classes="muted" TextWrapping="Wrap" Text="Сюда Метла не заходит при очистке и не предлагает удалять."/>
+                      </StackPanel>
+                      <Border BorderBrush="{DynamicResource LineStrong}" BorderThickness="1" Height="110" Background="{DynamicResource Input}">
+                        <ListBox x:Name="ExclList">
+                          <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="x:String"><Grid Classes="row" Margin="6,3"><TextBlock Text="{Binding}"/></Grid></DataTemplate>
+                          </ListBox.ItemTemplate>
+                        </ListBox>
+                      </Border>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+                <Border Classes="grouphead"><TextBlock Text="О программе" Classes="strong"/></Border>
+                <Border Classes="setrow">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
+                      <Button Classes="primary" Content="Сайт программы" Click="OnSite" MinWidth="110"/>
+                      <Button Content="Поддержать автора" Click="OnDonate"/>
+                    </StackPanel>
+                    <StackPanel>
+                      <TextBlock x:Name="AboutTitle"/>
+                      <TextBlock x:Name="About" Classes="muted" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+          </Border>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
