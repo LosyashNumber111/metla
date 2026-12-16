@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что безопасно удалять с диска C в Windows 10 и 11</title>
+<meta name="description" content="Какие папки и файлы на диске C можно удалить в Windows 10 и 11, что трогать руками нельзя и как освободить место встроенными средствами Windows.">
+<link rel="canonical" href="https://metla-cleaners.web.app/chto-udalit-s-diska-c/">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/article.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Что безопасно удалять с диска C в Windows 10 и 11">
+<meta property="og:description" content="Какие папки и файлы на диске C можно удалить в Windows 10 и 11, что трогать руками нельзя и как освободить место встроенными средствами Windows.">
+<meta property="og:url" content="https://metla-cleaners.web.app/chto-udalit-s-diska-c/">
+<meta property="og:image" content="https://metla-cleaners.web.app/img/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Что безопасно удалять с диска C в Windows 10 и 11?",
+      "description": "Какие папки и файлы на диске C можно удалить в Windows 10 и 11, что трогать руками нельзя и как освободить место встроенными средствами Windows.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "ru",
+      "image": "https://metla-cleaners.web.app/img/og.jpg",
+      "mainEntityOfPage": "https://metla-cleaners.web.app/chto-udalit-s-diska-c/",
+      "author": {"@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111"},
+      "publisher": {"@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Метла", "item": "https://metla-cleaners.web.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Справка"},
+        {"@type": "ListItem", "position": 3, "name": "Что безопасно удалять с диска C", "item": "https://metla-cleaners.web.app/chto-udalit-s-diska-c/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/"><img src="/img/icon.png" alt="" width="28" height="28"></a><a class="brand" href="/">Метла</a><nav><a href="/chto-udalit-s-diska-c/">Что удалить с диска C</a><a href="/windows-old/">Windows.old</a><a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a><a href="/nuzhen-li-vtoroy-antivirus/">Второй антивирус</a></nav></div></header>
+
+<div class="crumbs"><a href="/">Метла</a> › Справка › Что безопасно удалять с диска C</div>
+
+<main>
+<h1>Что безопасно удалять с диска C в Windows 10 и 11?</h1>
+
+<div class="answer">
+<p>Без риска можно удалять временные файлы, содержимое корзины, кэш браузера, эскизы, файлы оптимизации доставки и остатки обновлений Windows. Папку Windows.old стоит удалять, когда вы уверены, что не будете откатываться на прежнюю версию. Файл hiberfil.sys убирается отключением гибернации. Системные папки (Windows, System32, WinSxS, Program Files, ProgramData, Windows\Installer) и файл подкачки pagefile.sys руками не трогайте: для них есть встроенные средства Windows или удаление программ через «Параметры».</p>
+</div>
+
+<p class="meta">Обновлено: 16.12.2026</p>
+
+<h2>Что можно удалить без вреда</h2>
+
+<h3>Временные файлы</h3>
+<p>Программы складывают промежуточные данные в папки Temp: пользовательскую <code>%TEMP%</code> (обычно <code>C:\Users\&lt;имя&gt;\AppData\Local\Temp</code>) и системную <code>C:\Windows\Temp</code>. Обычно программа сама подчищает за собой перед закрытием, но после сбоев и обновлений остаётся мусор. В справке по утилите cleanmgr Microsoft пишет, что временные файлы, которые не менялись дольше недели, можно удалять безопасно. Свежие файлы лучше оставить: ими может пользоваться работающая программа.</p>
+
+<h3>Корзина</h3>
+<p>Удалённые файлы лежат в корзине и занимают место, пока её не очистить. Microsoft напоминает, что файлы окончательно исчезают с устройства и освобождают место только после очистки корзины. Корзина может быть на нескольких дисках, поэтому проверяйте не только C. Перед очисткой загляните в неё: после этого файлы встроенными средствами Windows уже не вернуть.</p>
+
+<h3>Кэш браузера и эскизы</h3>
+<p>Кэш браузера хранит копии страниц и картинок, чтобы сайты открывались быстрее. Его удаление ничего не ломает, сайты просто один раз загрузятся дольше. В Microsoft Edge окно очистки открывается сочетанием Ctrl+Shift+Del, там отметьте «Изображения и файлы, сохранённые в кэше». Если в Edge включена синхронизация, очистка применится ко всем синхронизированным устройствам. Эскизы (миниатюры картинок и видео в Проводнике) Windows создаёт заново при открытии папки. В «Очистке диска» этот пункт отмечен по умолчанию.</p>
+
+<h3>Файлы оптимизации доставки и остатки обновлений</h3>
+<p>Оптимизация доставки хранит скачанные части обновлений, чтобы раздавать их другим компьютерам. Microsoft пишет, что этот кэш очищается автоматически через некоторое время или когда занимает слишком много места, но при нехватке места его можно удалить вручную через «Очистку диска», пункт «Файлы оптимизации доставки». Старые версии системных компонентов после обновлений Windows хранит в WinSxS какое-то время на случай отката. Их убирает пункт «Очистка обновлений Windows» в режиме «Очистить системные файлы» или команда DISM, о ней ниже.</p>
+
+<h3>Windows.old</h3>
+<p>После перехода на новую версию Windows старая система остаётся в папке <code>C:\Windows.old</code> и нужна для отката. По данным Microsoft, если с обновления прошло меньше 10 дней, предыдущая версия видна в списке системных файлов, которые можно удалить. Подробнее в статье <a href="/windows-old/">«Можно ли удалять Windows.old»</a>.</p>
+<div class="warn"><p>Удаление Windows.old необратимо. После него вернуться на прежнюю версию Windows через встроенный откат не получится. Перед удалением убедитесь, что новая система работает и все нужные файлы на месте.</p></div>
+
+<h3>Файл гибернации hiberfil.sys</h3>
+<p>Скрытый файл <code>C:\hiberfil.sys</code>, по данным Microsoft, по размеру примерно равен объёму оперативной памяти: на компьютере с 16 ГБ памяти это порядка 16 ГБ. Удалять его как обычный файл бесполезно. Microsoft советует отключить гибернацию: откройте командную строку от имени администратора и выполните <code>powercfg.exe /hibernate off</code>. Вернуть всё можно командой <code>powercfg.exe /hibernate on</code>. Учтите, что без этого файла перестанут работать гибернация и гибридный спящий режим. Microsoft предупреждает, что при отключённой гибернации и включённом гибридном сне можно потерять данные, если пропадёт питание.</p>
+
+<h3>Точки восстановления</h3>
+<p>Точки восстановления занимают место, но Windows сама ограничивает его размер: на дисках больше 64 ГБ это до 5% объёма диска, но не больше 10 ГБ. Когда место кончается, система стирает самые старые точки. Удалять их вручную обычно незачем, а свежая точка пригодится, если после очередной установки или очистки что-то пойдёт не так.</p>
+
+<h3>Большие файлы в «Загрузках» и других папках</h3>
+<p>Microsoft называет «Видео», «Музыку», «Изображения» и «Загрузки» папками, где обычно лежат самые большие файлы. В «Загрузках» годами копятся установщики и архивы, которые уже не нужны. Откройте папку, включите вид «Таблица» и отсортируйте по размеру. Это ваши личные файлы, поэтому решать, что из них удалить, придётся самому.</p>
+
+<h2>Что нельзя удалять вручную</h2>
+<p>В этих папках лежит сама система или данные установленных программ. Если удалить их через Проводник, Windows или программы могут перестать запускаться, обновляться или удаляться.</p>
+<div class="warn"><p>Microsoft предупреждает: удаление файлов из папки WinSxS или всей папки может повредить систему настолько, что компьютер не загрузится и перестанет обновляться. Про папку <code>C:\Windows\Installer</code> сказано, что её нельзя удалять: без неё не получится удалить, исправить или обновить программы, установленные через Windows Installer, а потерянные файлы нельзя скопировать с другого компьютера.</p></div>
+<p>Список того, что лучше не трогать руками:</p>
+<ul>
+<li><code>C:\Windows</code>, включая System32 и SysWOW64: файлы самой системы.</li>
+<li><code>C:\Windows\WinSxS</code>: хранилище компонентов. Его размер уменьшают только через DISM или «Очистку диска».</li>
+<li><code>C:\Windows\Installer</code>: кэш установщика, нужен для удаления и обновления программ.</li>
+<li><code>C:\Program Files</code> и <code>C:\Program Files (x86)</code>: установленные программы. Удаляйте их через «Параметры» или Панель управления, а не стиранием папки.</li>
+<li><code>C:\ProgramData</code> и <code>AppData</code> целиком: настройки, лицензии, базы и сохранения программ и игр. Вручную внутри AppData стоит чистить только <code>Local\Temp</code>.</li>
+<li><code>pagefile.sys</code>: файл подкачки. Windows управляет его размером сама, а без него система не сможет записать дамп памяти при сбое и раньше упрётся в предел выделенной памяти.</li>
+<li>Личные папки «Документы», «Рабочий стол», «Изображения»: там ваши собственные файлы, удаляйте из них только то, что проверили сами и что есть в резервной копии, если оно ценно.</li>
+</ul>
+
+<h2>Таблица: папка или файл, можно ли удалить, как правильно</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Папка или файл</th><th>Можно ли удалить</th><th>Как правильно</th></tr></thead>
+<tbody>
+<tr><td><code>%TEMP%</code>, <code>C:\Windows\Temp</code></td><td>Да, файлы старше недели</td><td>«Рекомендации по очистке» или «Очистка диска», пункт «Временные файлы»</td></tr>
+<tr><td>Корзина</td><td>Да</td><td>Очистить корзину или настроить «Контроль памяти»</td></tr>
+<tr><td>Кэш браузера</td><td>Да</td><td>Настройки браузера, в Edge Ctrl+Shift+Del</td></tr>
+<tr><td>Эскизы</td><td>Да</td><td>«Очистка диска», пункт «Эскизы»</td></tr>
+<tr><td>Файлы оптимизации доставки</td><td>Да</td><td>«Очистка диска», пункт «Файлы оптимизации доставки»</td></tr>
+<tr><td>Остатки обновлений в WinSxS</td><td>Да, только средствами Windows</td><td>«Очистить системные файлы» → «Очистка обновлений Windows» или DISM</td></tr>
+<tr><td><code>C:\Windows.old</code></td><td>Да, если откат не нужен</td><td>«Очистить системные файлы» → «Предыдущие установки Windows»</td></tr>
+<tr><td><code>hiberfil.sys</code></td><td>Да, если гибернация не нужна</td><td><code>powercfg.exe /hibernate off</code> от администратора</td></tr>
+<tr><td>Точки восстановления</td><td>Обычно не нужно</td><td>Windows сама удаляет старые точки</td></tr>
+<tr><td>«Загрузки»</td><td>Решаете сами</td><td>Сортировка по размеру, удаление ненужного</td></tr>
+<tr><td><code>pagefile.sys</code></td><td>Нет</td><td>Не трогать, размер задаёт Windows</td></tr>
+<tr><td><code>C:\Windows</code>, System32, WinSxS целиком</td><td>Нет</td><td>Не трогать</td></tr>
+<tr><td><code>C:\Windows\Installer</code></td><td>Нет</td><td>Не трогать</td></tr>
+<tr><td>Program Files</td><td>Нет, вручную</td><td>«Параметры» → «Приложения» → «Установленные приложения» → «Удалить»</td></tr>
+<tr><td>ProgramData, AppData целиком</td><td>Нет</td><td>Удаляются вместе с программой</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Как чистить встроенными средствами Windows</h2>
+
+<h3>Параметры: память и рекомендации по очистке</h3>
+<p>В Windows 11 откройте «Пуск» → «Параметры» → «Система» → «Память» → «Рекомендации по очистке». Там собраны временные файлы, большие и неиспользуемые файлы, файлы, синхронизированные с облаком, и неиспользуемые приложения. Отметьте нужное и нажмите «Очистить» в каждом разделе. Для удаления программ есть путь «Параметры» → «Приложения» → «Установленные приложения» или «Панель управления» → «Программы» → «Программы и компоненты».</p>
+
+<h3>Контроль памяти</h3>
+<p>«Контроль памяти» (Storage Sense) включается в «Пуск» → «Параметры» → «Система» → «Память». В его настройках можно выбрать, как часто он запускается, через сколько дней удалять файлы из корзины и из «Загрузок» и когда переводить файлы OneDrive в режим «только в сети». По умолчанию он выключен. Если место на диске заканчивается, Windows может включить его сама, чтобы удалить временные файлы. «Загрузки» он не трогает, пока вы не зададите это в настройках.</p>
+
+<h3>Очистка диска (cleanmgr)</h3>
+<p>Наберите в поиске на панели задач «Очистка диска», выберите диск C и отметьте типы файлов. Чтобы увидеть остатки обновлений и Windows.old, нажмите «Очистить системные файлы». Набор пунктов можно сохранить: команда <code>cleanmgr /sageset:1</code> открывает окно настроек и запоминает выбор под номером 1, а <code>cleanmgr /sagerun:1</code> потом выполняет эту очистку на всех дисках компьютера. Вторую команду можно поставить в Планировщик заданий.</p>
+
+<h3>DISM для папки WinSxS</h3>
+<p>Windows сама сжимает WinSxS заданием StartComponentCleanup, которое ждёт не меньше 30 дней после установки обновления. Чтобы удалить старые версии компонентов сразу, откройте командную строку от имени администратора и выполните:</p>
+<p><code>Dism.exe /online /Cleanup-Image /StartComponentCleanup</code></p>
+<p>Есть ещё ключ <code>/ResetBase</code>, он убирает все заменённые версии компонентов. После него уже установленные обновления нельзя будет удалить, поэтому без необходимости его лучше не использовать.</p>
+
+<h2>Как с этим помогает Метла</h2>
+<p><a href="/">Метла</a> (бесплатная программа с открытым кодом, лицензия MIT) собирает эти действия в одном окне: чистит временные файлы и кэши по 40+ категориям, а Windows.old, гибернацию и очистку WinSxS через DISM предлагает только как отдельные действия с предупреждением. Документы, сохранения игр и миры Minecraft программа не трогает. Перед очисткой она может создать точку восстановления Windows (флажок в окне очистки, нужны права администратора).</p>
+<figure>
+<img src="/img/clean.png" alt="Окно очистки в программе Метла: список категорий временных файлов и кэшей с размерами и кнопкой очистки" width="1104" height="681" loading="lazy">
+<figcaption>Раздел очистки в Метле.</figcaption>
+</figure>
+<p><a class="cta" href="/">Открыть сайт Метлы</a></p>
+
+<h2>Источники</h2>
+<ol class="sources">
+<li><a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows, Microsoft Support</a></li>
+<li><a href="https://support.microsoft.com/en-us/windows/manage-drive-space-with-storage-sense-654f6ada-7bfc-45e5-966b-e24aded96ad5">Manage drive space with Storage Sense, Microsoft Support</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr">cleanmgr, Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder">Clean Up the WinSxS Folder, Microsoft Learn</a></li>
+<li><a href="https://support.microsoft.com/en-us/windows/delivery-optimization-in-windows-dbcaf188-0cf9-427a-b791-a7c5d740a48c">Delivery Optimization in Windows, Microsoft Support</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">How to disable and re-enable hibernation, Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/missing-windows-installer-cache">Restore missing Windows Installer cache files, Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows">How to determine the appropriate page file size for 64-bit versions of Windows, Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/sr/restore-points">Restore points, Microsoft Learn</a></li>
+<li><a href="https://support.microsoft.com/en-us/edge/view-and-delete-browser-history-in-microsoft-edge">View and delete browser history in Microsoft Edge, Microsoft Support</a></li>
+<li><a href="https://support.microsoft.com/en-us/edge/microsoft-edge-keyboard-shortcuts">Microsoft Edge keyboard shortcuts, Microsoft Support</a></li>
+<li><a href="https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98">Uninstall or remove apps and programs in Windows, Microsoft Support</a></li>
+</ol>
+</main>
+
+<footer>
+<a href="/windows-old/">Можно ли удалять Windows.old</a> · <a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a> · <a href="/nuzhen-li-vtoroy-antivirus/">Нужен ли второй антивирус</a> · <a href="/">Метла, главная</a>
+</footer>
+</body>
+</html>

@@ -193,6 +193,11 @@ public static class Loc
         ["Не запускались:"] = "Not launched for:", ["все"] = "all", ["> 90 дней"] = "> 90 days", ["> 180 дней"] = "> 180 days", ["> 1 года"] = "> 1 year", ["нет данных"] = "no data",
         ["Библиотеки и драйверы"] = "Libraries & drivers", ["Поиск:"] = "Search:", ["Поиск по названию или издателю"] = "Search by name or publisher", ["Диск"] = "Drive",
         ["Программа"] = "Program", ["Последний запуск"] = "Last launched", ["Дней"] = "Days", ["Установлена"] = "Installed", ["Издатель"] = "Publisher",
+        ["Установка Метлы"] = "Metla Setup", ["Удаление Метлы"] = "Uninstall Metla", ["Установить"] = "Install", ["Оставить"] = "Keep",
+        ["Метла будет установлена для текущего пользователя в папку:"] = "Metla will be installed for the current user to:", ["Права администратора не нужны."] = "No administrator rights needed.",
+        ["Метла установлена. Ярлыки — в меню «Пуск» и на рабочем столе.\n\nЗапустить сейчас?"] = "Metla is installed. Shortcuts are in the Start menu and on the desktop.\n\nLaunch it now?",
+        ["Удалить Метлу с компьютера?"] = "Remove Metla from this computer?", ["Метла удалена."] = "Metla has been removed.",
+        ["Удалить также настройки, историю и КАРАНТИН?"] = "Also delete settings, history and QUARANTINE?", ["Файлы из карантина будут удалены насовсем."] = "Quarantined files will be deleted permanently.",
         ["Источник даты"] = "Date source", ["Удалить…"] = "Uninstall…", ["Загрузка списка…"] = "Loading list…", ["папка неизвестна"] = "folder unknown",
         ["Чтение реестра и истории запусков…"] = "Reading registry and launch history…", ["история запусков"] = "launch history", ["доступ к файлу (≈)"] = "file access (≈)",
         // Защита

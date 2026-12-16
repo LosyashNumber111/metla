@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="14">
+  <title>Срок отката после обновления Windows</title>
+  <rect width="720" height="170" fill="#ffffff"/>
+  <rect x="40" y="60" width="420" height="34" fill="#d9f0fc" stroke="#3d8fdc"/>
+  <rect x="460" y="60" width="220" height="34" fill="#f1f1f1" stroke="#9a9a9a"/>
+  <text x="250" y="82" text-anchor="middle" fill="#1e3287">Откат возможен, Windows.old на диске</text>
+  <text x="570" y="82" text-anchor="middle" fill="#444">Отката нет, папка удалена</text>
+  <line x1="40" y1="50" x2="40" y2="104" stroke="#1e3287" stroke-width="2"/>
+  <line x1="460" y1="50" x2="460" y2="104" stroke="#1e3287" stroke-width="2"/>
+  <text x="40" y="40" text-anchor="middle" fill="#1e1e1e">День 0</text>
+  <text x="460" y="40" text-anchor="middle" fill="#1e1e1e">День 10</text>
+  <text x="40" y="126" fill="#1e1e1e">Установлено обновление</text>
+  <text x="40" y="144" fill="#5a5a5a">или новая версия Windows</text>
+  <text x="460" y="126" fill="#1e1e1e">Windows удаляет папку сама</text>
+  <text x="460" y="144" fill="#5a5a5a">(срок меняется: от 2 до 60 дней через DISM)</text>
+</svg>

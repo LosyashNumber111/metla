@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Можно ли удалить Windows.old: срок отката и как удалить</title>
+<meta name="description" content="Что хранится в папке Windows.old, сколько дней работает откат Windows 10 и 11, как проверить в ней личные файлы и удалить папку штатными средствами.">
+<link rel="canonical" href="https://metla-cleaners.web.app/windows-old/">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<link rel="stylesheet" href="/article.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Можно ли безопасно удалить Windows.old?">
+<meta property="og:description" content="Что хранится в папке Windows.old, сколько дней работает откат Windows 10 и 11, как проверить в ней личные файлы и удалить папку штатными средствами.">
+<meta property="og:url" content="https://metla-cleaners.web.app/windows-old/">
+<meta property="og:image" content="https://metla-cleaners.web.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Можно ли безопасно удалить Windows.old?",
+      "description": "Что хранится в папке Windows.old, сколько дней работает откат Windows 10 и 11, как проверить в ней личные файлы и удалить папку штатными средствами.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "ru",
+      "image": "https://metla-cleaners.web.app/img/og.jpg",
+      "author": { "@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111" },
+      "publisher": { "@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://metla-cleaners.web.app/windows-old/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Метла", "item": "https://metla-cleaners.web.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Справка", "item": "https://metla-cleaners.web.app/windows-old/" },
+        { "@type": "ListItem", "position": 3, "name": "Можно ли безопасно удалить Windows.old?", "item": "https://metla-cleaners.web.app/windows-old/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/"><img src="/img/icon.png" alt="" width="28" height="28"></a><a class="brand" href="/">Метла</a><nav><a href="/chto-udalit-s-diska-c/">Что удалить с диска C</a><a href="/windows-old/">Windows.old</a><a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a><a href="/nuzhen-li-vtoroy-antivirus/">Второй антивирус</a></nav></div></header>
+
+<div class="crumbs"><a href="/">Метла</a> › Справка › Можно ли безопасно удалить Windows.old?</div>
+
+<main>
+<h1>Можно ли безопасно удалить Windows.old?</h1>
+
+<div class="answer">
+<p>Да, если вы не собираетесь возвращаться к прежней версии Windows и забрали из папки свои файлы. Windows.old нужна только для отката после обновления, и через 10 дней Windows удаляет её сама. Удалять раньше стоит штатными средствами: через «Параметры» (раздел «Память», временные файлы) или «Очистку диска» с кнопкой «Очистить системные файлы». После удаления откатиться будет нельзя, отменить это действие тоже нельзя.</p>
+</div>
+
+<h2>Что лежит в Windows.old</h2>
+<p>Microsoft описывает её коротко: в папке Windows.old хранится предыдущая версия Windows на вашем устройстве. Она появляется на диске C после обновления Windows. Внутри лежат файлы и настройки старой установки, данные сторонних программ и папка Users с профилями пользователей. Для отката нужна и папка <code>$Windows.~BT</code>, её тоже нельзя удалять, если вы хотите вернуться.</p>
+<p>Функция «Вернуть этот компьютер в исходное состояние» (сброс) папку Windows.old не создаёт, это прямо сказано в справке Microsoft. Если папка Windows.old уже есть, следующая установка, обновление или сброс Windows её удаляет, и всё содержимое пропадает.</p>
+
+<h2>Сколько дней можно откатиться</h2>
+<p>По справке Microsoft, вернуться к предыдущей версии в большинстве случаев можно в течение 10 дней после обновления. Откат запускается в «Параметрах», раздел «Система» › «Восстановление», кнопка «Назад». Личные файлы при этом остаются, а программы и драйверы, установленные после обновления, удаляются, изменения в настройках сбрасываются.</p>
+<p>Чтобы откат сработал, нужно соблюсти условия из той же справки:</p>
+<ul>
+<li>папки Windows.old и $Windows.~BT не удалены;</li>
+<li>учётные записи, добавленные после обновления, удалены;</li>
+<li>если обновление ставилось с USB-накопителя, он должен быть под рукой.</li>
+</ul>
+
+<figure>
+<img src="/windows-old/srok.svg" width="720" height="170" alt="Схема: от дня установки обновления до десятого дня откат возможен и Windows.old лежит на диске, после десятого дня Windows удаляет папку и откат недоступен; срок можно изменить командой DISM в пределах от 2 до 60 дней">
+<figcaption>Срок по умолчанию 10 дней. Администратор может изменить его командой DISM.</figcaption>
+</figure>
+
+<h3>Как узнать и изменить срок</h3>
+<p>Срок отката задаётся командами DISM, их описание есть в документации Microsoft для администраторов. Командную строку нужно открыть от имени администратора.</p>
+<div class="tablewrap">
+<table>
+<tr><th>Команда</th><th>Что делает</th></tr>
+<tr><td><code>DISM /Online /Get-OSUninstallWindow</code></td><td>Показывает, сколько дней после обновления можно запустить откат.</td></tr>
+<tr><td><code>DISM /Online /Set-OSUninstallWindow /Value:30</code></td><td>Задаёт срок в днях. Если указать меньше 2 или больше 60, система берёт значение по умолчанию, 10 дней.</td></tr>
+<tr><td><code>DISM /Online /Remove-OSUninstall</code></td><td>Убирает возможность отката.</td></tr>
+</table>
+</div>
+<p>Срок отсчитывается от даты обновления. Microsoft предупреждает: если с момента установки прошло больше дней, чем задано, вернуться к старой версии нельзя. Поэтому менять срок имеет смысл сразу после обновления, пока папка на месте.</p>
+
+<h2>Что вы теряете после удаления</h2>
+<p>Главная потеря одна: возврат к предыдущей версии Windows. Если новая версия окажется несовместимой с принтером, старой программой или драйвером, откатиться кнопкой «Назад» уже не выйдет.</p>
+<p>Вторая возможная потеря касается личных файлов. Справка Microsoft описывает случай, когда при обновлении в окне «Выберите, что сохранить» выбран вариант «Ничего». Тогда личные файлы не переносятся в новую систему и остаются только в Windows.old. Забрать их оттуда можно только в течение 10 дней, потом Windows удаляет предыдущую версию сама.</p>
+
+<h3>Когда удалять, а когда подождать</h3>
+<div class="tablewrap">
+<table>
+<tr><th>Ситуация</th><th>Что делать</th></tr>
+<tr><td>Обновились несколько дней назад, всё работает, свои файлы на месте</td><td>Можно удалять штатными средствами или подождать, пока Windows удалит папку сама.</td></tr>
+<tr><td>Есть проблемы с драйверами или программами после обновления</td><td>Не удалять, пока не решите, нужен ли откат. Откат доступен в течение срока по умолчанию 10 дней.</td></tr>
+<tr><td>При обновлении выбрали «Ничего» в окне «Выберите, что сохранить»</td><td>Сначала скопировать файлы из Windows.old\Users, потом удалять.</td></tr>
+<tr><td>Собираетесь снова обновлять, переустанавливать или сбрасывать Windows</td><td>Заранее забрать файлы: эти действия удаляют существующую Windows.old вместе с содержимым.</td></tr>
+</table>
+</div>
+
+<h2>Как проверить, не остались ли там ваши файлы</h2>
+<p>Это стоит сделать до удаления, даже если вы уверены, что все файлы перенеслись.</p>
+<ol>
+<li>Войдите в Windows под учётной записью администратора.</li>
+<li>Откройте Проводник, «Этот компьютер», диск C:, затем папку <code>Windows.old</code> и в ней <code>Users</code> (в Проводнике она может называться «Пользователи»).</li>
+<li>Откройте папку со своим старым именем пользователя. Проверьте «Рабочий стол», «Документы», «Изображения», «Загрузки», «Видео» и «Музыку».</li>
+<li>Если Windows сообщит, что нет разрешения на доступ, нажмите «Продолжить».</li>
+<li>Скопируйте нужное в новую папку профиля или на другой диск. Повторите для других пользователей, если компьютером пользуется несколько человек.</li>
+</ol>
+
+<div class="warn">
+<p>Удаление Windows.old нельзя отменить. Файлы, которые остались только в Windows.old\Users, пропадут вместе с папкой, а корзина их не сохранит. Сначала скопируйте всё нужное, потом удаляйте.</p>
+</div>
+
+<h2>Как удалить Windows.old правильно</h2>
+<p>Для всех способов нужны права администратора.</p>
+
+<h3>Windows 11: «Рекомендации по очистке»</h3>
+<ol>
+<li>Откройте «Параметры» › «Система» › «Память».</li>
+<li>Выберите «Рекомендации по очистке».</li>
+<li>Отметьте «Предыдущие установки Windows».</li>
+<li>Нажмите кнопку «Очистить», на ней будет указан размер.</li>
+</ol>
+<p>Тот же пункт есть в разделе «Временные файлы»: «Параметры» › «Система» › «Память» › «Временные файлы», флажок предыдущей версии Windows, кнопка «Удалить файлы».</p>
+
+<h3>Windows 10: «Контроль памяти»</h3>
+<ol>
+<li>Откройте «Параметры» › «Система» › «Память».</li>
+<li>В разделе «Контроль памяти» (в справке Microsoft он назван «Контроль хранилища») выберите «Изменить способ автоматического освобождения места».</li>
+<li>В разделе «Освободить место» отметьте «Удалить предыдущую версию Windows».</li>
+<li>Нажмите «Очистить».</li>
+</ol>
+
+<h3>Через «Очистку диска»</h3>
+<ol>
+<li>Введите «Очистка диска» в поле поиска и выберите программу в результатах.</li>
+<li>Выберите диск C: и нажмите «ОК».</li>
+<li>Нажмите «Очистить системные файлы», снова выберите диск C:.</li>
+<li>Когда программа посчитает объём, отметьте в списке предыдущую установку Windows и нажмите «ОК».</li>
+</ol>
+<p>Microsoft уточняет, что пункт с предыдущей версией Windows появляется в списке системных файлов, если с момента обновления прошло меньше 10 дней.</p>
+
+<h3>Почему не стоит удалять через Проводник</h3>
+<p>В Windows.old лежат системные файлы старой установки, а системные файлы Windows обычным удалением в Проводнике не стираются. Обходить защиту ручной сменой владельца и прав не нужно: «Параметры» и «Очистка диска» удаляют предыдущую версию Windows сами.</p>
+
+<h2>Если ничего не делать</h2>
+<p>Через десять дней после обновления Windows сама удаляет предыдущую версию с компьютера. Если место на диске не нужно срочно, можно просто подождать: за это время станет понятно, работает ли всё оборудование и нужные программы в новой версии.</p>
+
+<h2>Как с этим помогает Метла</h2>
+<p>В <a href="/">Метле</a> предыдущая версия Windows вынесена в отдельный пункт «Обслуживание Windows» и по умолчанию выключена. Программа показывает размер Windows.old, $Windows.~BT и $Windows.~WS, предупреждает, что откат станет невозможен, и удаляет их через ту же «Очистку диска» Windows, без ручного удаления файлов. Метла бесплатна и распространяется с открытым кодом под лицензией MIT.</p>
+<p><a class="cta" href="/">Открыть сайт Метлы</a></p>
+
+<h2>Источники</h2>
+<ol class="sources">
+<li>Microsoft. Возврат к предыдущей версии Windows. <a href="https://support.microsoft.com/ru-RU/Windows/deployment/install-upgrade/go-back-to-the-previous-version-of-windows">support.microsoft.com/ru-RU/Windows/deployment/install-upgrade/go-back-to-the-previous-version-of-windows</a></li>
+<li>Microsoft. Удаление предыдущей версии Windows. <a href="https://support.microsoft.com/ru-RU/Windows/Deployment/Install-Upgrade/delete-your-previous-version-of-windows">support.microsoft.com/ru-RU/Windows/Deployment/Install-Upgrade/delete-your-previous-version-of-windows</a></li>
+<li>Microsoft. KB5012334: удаление папки Windows.old с помощью контроля памяти в приложении «Параметры». <a href="https://support.microsoft.com/ru-RU/servicing/os/windows/2022/02/kb5012334-delete-the-windows-old-folder-using-storage-sense-in-the-settings-app">support.microsoft.com/ru-RU/servicing/os/windows/2022/02/kb5012334-delete-the-windows-old-folder-using-storage-sense-in-the-settings-app</a></li>
+<li>Microsoft. Извлечение файлов из папки Windows.old после обновления Windows. <a href="https://support.microsoft.com/ru-RU/Windows/Deployment/Install-Upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade">support.microsoft.com/ru-RU/Windows/Deployment/Install-Upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade</a></li>
+<li>Microsoft. Освобождение места для обновлений Windows (раздел про «Очистку диска»). <a href="https://support.microsoft.com/ru-ru/windows/429b12ba-f514-be0b-4924-ca6d16fa1d65">support.microsoft.com/ru-ru/windows/429b12ba-f514-be0b-4924-ca6d16fa1d65</a></li>
+<li>Microsoft. Free up drive space in Windows (кнопка «Очистить системные файлы»). <a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows</a></li>
+<li>Microsoft Learn. DISM Operating System uninstall Command-Line Options. <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-uninstallos-command-line-options?view=windows-11">learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-uninstallos-command-line-options</a></li>
+<li>IONOS Digital Guide. Deleting Windows.old. <a href="https://www.ionos.com/digitalguide/server/configuration/deleting-windowsold/">ionos.com/digitalguide/server/configuration/deleting-windowsold</a></li>
+</ol>
+
+<p class="meta">Обновлено: 16.12.2026. Автор: <a href="https://github.com/LosyashNumber111">DokkiTheOne</a>.</p>
+</main>
+
+<footer>
+<a href="/chto-udalit-s-diska-c/">Что безопасно удалить с диска C</a> · <a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a> · <a href="/nuzhen-li-vtoroy-antivirus/">Нужен ли второй антивирус</a> · <a href="/">Метла, главная страница</a>
+</footer>
+</body>
+</html>

@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="LxrxCblp72IuPFOsW79kYIw2M2QoLO_NIVBHDHTAkAs" />
 <!-- Google Tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD82NZ6G"></script>
+<script>
+  addEventListener('load', () => setTimeout(() => {
+    const s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MD82NZ6G'; document.head.appendChild(s);
+  }, 1500));
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -15,6 +20,9 @@
 <meta name="description" content="Бесплатная Метла чистит кэши и временные файлы, ищет дубликаты и проверяет компьютер движком Защитника Windows. Не требует прав администратора.">
 <link rel="icon" href="img/icon.png">
 <link rel="canonical" href="https://metla-cleaners.web.app/">
+<link rel="alternate" hreflang="ru" href="https://metla-cleaners.web.app/">
+<link rel="alternate" hreflang="en" href="https://metla-cleaners.web.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://metla-cleaners.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Метла">
 <meta property="og:url" content="https://metla-cleaners.web.app/">
@@ -221,6 +229,7 @@
       <a data-go="screens" data-en="Screenshots">Снимки экрана</a>
       <a data-go="install" data-en="How to install">Как установить</a>
       <a data-go="help" data-en="Questions and answers">Вопросы и ответы</a>
+      <a data-go="articles" data-en="Articles">Статьи</a>
       <div class="side-h" data-en="See also">См. также</div>
       <a href="https://dotnet.microsoft.com/download/dotnet/8.0" target="_blank" rel="noopener">.NET Desktop Runtime 8</a>
       <a data-lang="toggle" data-en="Русская версия">English version</a>
@@ -245,7 +254,7 @@
           </ul>
           <a class="btn big" href="https://github.com/LosyashNumber111/metla/releases/latest" data-open="downloads"><span class="dl">&#11015;</span><span data-en="Download Metla">Скачать Метлу</span></a>
           <a class="btn big" href="https://dalink.to/dokkitheone" target="_blank" rel="noopener"><span data-en="♥ Support the author">♥ Поддержать автора</span></a>
-          <div class="meta" style="word-break:break-all">SHA-256 Metla-Setup.zip: <code>a37b1ee4e10b47b5c152ce64cfb19c6112f16a8b0a4712b45310a3395cdb42b6</code> · <span data-en="Release 3.0 of 15.12.2026">Выпуск 3.0 от 15.12.2026</span> · <a href="https://github.com/LosyashNumber111/metla/releases" data-en="All releases">Все версии</a></div>
+          <div class="meta" style="word-break:break-all">SHA-256 Metla-Setup.exe: <code>c6b66f115a511cb2a272778ad2ed131c44ee28c80e84c2192d60cd75944ba98c</code> · <a href="https://www.virustotal.com/gui/file/c6b66f115a511cb2a272778ad2ed131c44ee28c80e84c2192d60cd75944ba98c" rel="noopener" data-en="VirusTotal check">Проверка VirusTotal</a> · <span data-en="Release 3.0.1 of 16.12.2026">Выпуск 3.0.1 от 16.12.2026</span> · <a href="https://github.com/LosyashNumber111/metla/releases" data-en="All releases">Все версии</a></div>
           <div class="meta" data-en="Metla-Setup.zip · 0.4 MB · for Windows 10 and 11. Metla is free — support helps release updates.">Metla-Setup.zip · 0,4 МБ · для Windows 10 и 11. Метла бесплатна — поддержка помогает выпускать обновления.</div>
         </div>
         <div class="thumb" data-src="img/clean.png"><img width="1104" height="681" src="img/clean.png" alt="Метла: окно очистки диска"></div>
@@ -318,6 +327,15 @@
 
       <h2 id="safe" data-en="What exactly does Metla delete?">Что именно удаляет Метла?</h2>
       <p data-en="Metla deletes only what programs recreate anyway: temporary files, browser and game caches, GPU shaders, driver installer leftovers — more than 40 categories. System folders, your profile, documents, game saves and Minecraft worlds are protected. Before cleaning you can open the file list of every category and create a restore point.">Метла удаляет только то, что программы создадут заново: временные файлы, кэши браузеров и игр, шейдеры видеокарты, остатки установщиков драйверов — больше 40 категорий. Системные папки, профиль, документы, сохранения игр и миры Minecraft защищены. Перед очисткой можно открыть список файлов каждой категории и создать точку восстановления.</p>
+
+      <h2 id="articles" data-en="Articles">Статьи</h2>
+      <ul>
+        <li><a href="/chto-udalit-s-diska-c/">Что безопасно удалять с диска C в Windows 10 и 11</a></li>
+        <li><a href="/windows-old/">Можно ли удалить Windows.old</a></li>
+        <li><a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner: что лучше</a></li>
+        <li><a href="/nuzhen-li-vtoroy-antivirus/">Нужен ли второй антивирус, если есть Защитник Windows</a></li>
+        <li><a href="/en/" hreflang="en">Metla in English</a></li>
+      </ul>
 
       <h2 id="help" data-en="Help and Support">Справка и поддержка</h2>
       <details><summary data-en="Won't Metla delete something important?">Не удалит ли Метла что-нибудь нужное?</summary><p data-en="Only caches and temporary files are removed. System folders, your profile, documents, game saves and Minecraft worlds are protected. Before cleaning you can open the file list of every category and create a restore point.">Удаляются только кэши и временные файлы. Системные папки, профиль, документы, сохранения игр и миры Minecraft защищены. Перед очисткой можно открыть список файлов каждой категории и создать точку восстановления.</p></details>

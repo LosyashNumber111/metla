@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нужен ли второй антивирус, если есть Защитник Windows</title>
+<meta name="description" content="Нужен ли второй антивирус рядом с Защитником Windows: тесты AV-TEST и AV-Comparatives за 2026 год, почему два антивируса мешают друг другу и чем проверить файл.">
+<link rel="canonical" href="https://metla-cleaners.web.app/nuzhen-li-vtoroy-antivirus/">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/article.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Нужен ли второй антивирус, если есть Защитник Windows">
+<meta property="og:description" content="Результаты независимых тестов Защитника Windows за 2026 год, почему два антивируса сразу мешают друг другу и когда нужен сканер для второго мнения.">
+<meta property="og:url" content="https://metla-cleaners.web.app/nuzhen-li-vtoroy-antivirus/">
+<meta property="og:image" content="https://metla-cleaners.web.app/img/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Нужен ли второй антивирус, если есть Защитник Windows?",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "ru",
+      "image": "https://metla-cleaners.web.app/img/og.jpg",
+      "mainEntityOfPage": "https://metla-cleaners.web.app/nuzhen-li-vtoroy-antivirus/",
+      "author": { "@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111" },
+      "publisher": { "@type": "Person", "name": "DokkiTheOne", "url": "https://github.com/LosyashNumber111" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Метла", "item": "https://metla-cleaners.web.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Справка" },
+        { "@type": "ListItem", "position": 3, "name": "Нужен ли второй антивирус", "item": "https://metla-cleaners.web.app/nuzhen-li-vtoroy-antivirus/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/"><img src="/img/icon.png" alt="" width="28" height="28"></a><a class="brand" href="/">Метла</a><nav><a href="/chto-udalit-s-diska-c/">Что удалить с диска C</a><a href="/windows-old/">Windows.old</a><a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a><a href="/nuzhen-li-vtoroy-antivirus/">Второй антивирус</a></nav></div></header>
+<nav class="crumbs" aria-label="Навигация"><a href="/">Метла</a> › Справка › Нужен ли второй антивирус</nav>
+<main>
+<h1>Нужен ли второй антивирус, если есть Защитник Windows?</h1>
+<p class="meta">Обновлено: 16.12.2026</p>
+
+<div class="answer">
+<p>Для домашнего компьютера с Windows 10 или 11 обычно не нужен. Защитник Windows (Microsoft Defender Antivirus) встроен в систему и работает с первого запуска. В испытаниях AV-TEST за сентябрь и октябрь 2026 года он получил по 6 баллов из 6 за защиту, скорость и удобство. Два антивируса с защитой в реальном времени вместе не работают: когда вы ставите сторонний антивирус, Windows сама отключает Защитник. Если сомневаетесь в конкретном файле, проверьте его сканером по запросу, например Microsoft Safety Scanner или VirusTotal.</p>
+</div>
+
+<h2>Что такое Защитник Windows</h2>
+<p>Это антивирус, который входит в Windows 10 и Windows 11. Скачивать и покупать его не надо. По документации Microsoft, если на компьютере нет другого антивируса, Защитник работает в активном режиме: проверяет файлы и удаляет найденные угрозы.</p>
+<p>Проверить, кто сейчас защищает компьютер, можно в приложении «Безопасность Windows», в разделе «Защита от вирусов и угроз». Второй способ: открыть PowerShell и выполнить команду <code>Get-MpComputerStatus | select AMRunningMode</code>. Если в ответе <code>Normal</code>, <code>Passive</code> или <code>EDR Block Mode</code>, антивирусная защита Защитника включена.</p>
+
+<h2>Что показывают независимые тесты</h2>
+<p>Лаборатории AV-TEST и AV-Comparatives регулярно проверяют домашние антивирусы, и Защитник участвует в их тестах наравне с платными продуктами. Последние результаты, которые я нашёл:</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Лаборатория и тест</th><th>Период</th><th>Результат Защитника</th></tr></thead>
+<tbody>
+<tr><td>AV-TEST, домашние антивирусы для Windows 11 (16 продуктов)</td><td>сентябрь и октябрь 2026</td><td>Защита 6 из 6, производительность 6 из 6, удобство 6 из 6. Остановил 100% атак нулевого дня (343 образца) и 100% распространённых вредоносов (12 062 образца).</td></tr>
+<tr><td>AV-Comparatives, Real-World Protection Test (20 продуктов)</td><td>с февраля по май 2026</td><td>Награда ADVANCED+, высший уровень. Её получили 7 продуктов из 20.</td></tr>
+<tr><td>AV-Comparatives, Malware Protection Test (20 продуктов, 10 000 образцов)</td><td>март 2026</td><td>Защита 99,93%: заражение прошло в 7 случаях из 10 000. 3 ложных срабатывания (меньше было только у Kaspersky, 2). Без интернета обнаружил 89,2% образцов при среднем по тесту 91,2%.</td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<img src="/nuzhen-li-vtoroy-antivirus/av-comparatives-2026-03.svg" width="720" height="300" alt="Столбчатая диаграмма: в тесте AV-Comparatives за март 2026 Защитник обнаружил 89,2% образцов без интернета (среднее 91,2%), 98,1% с интернетом (среднее 96,8%) и защитил от 99,93% (среднее 99,79%)">
+<figcaption>Данные из отчёта AV-Comparatives Malware Protection Test, март 2026. Диаграмма построена по таблице отчёта.</figcaption>
+</figure>
+<p>Слабое место видно по последней строке таблицы. Защитник сильно опирается на облачную проверку репутации файлов, поэтому без интернета находит заметно меньше: 89,2% против 98,6% у лучших участников того же теста. AV-Comparatives отдельно пишет об этом в статье «Is Microsoft Defender Enough?». Там же отмечено, что в тесте производительности за апрель 2026 года Защитник оказался в середине списка с наградой ADVANCED. На практике это значит, что облачную защиту в настройках Защитника выключать не стоит.</p>
+
+<h2>Почему два антивируса сразу плохая идея</h2>
+<p>Антивирус с защитой в реальном времени перехватывает открытие и запуск файлов. Если таких программ две, они проверяют одно и то же дважды и могут блокировать друг друга. Microsoft прямо пишет, что такой конфликт снижает производительность и не поддерживается.</p>
+<p>Поэтому Windows решает вопрос сама. Когда вы устанавливаете сторонний антивирус, он регистрируется в Центре безопасности Windows, и Защитник на домашних Windows 10 и 11 автоматически переходит в отключённый режим. В Windows 11 с включённым Smart App Control он уходит в пассивный режим. Если сторонний антивирус удалить или у него закончится лицензия, Защитник может включиться обратно автоматически.</p>
+<p>У этого есть побочный эффект. Часть функций Windows работает только тогда, когда Защитник основной антивирус: по таблице Microsoft, в отключённом режиме не работают контролируемый доступ к папкам, защита от нежелательных программ (PUA) и сетевая защита. Поставив платный антивирус, вы меняете эти функции на те, что есть у него.</p>
+<div class="warn">
+<p>Не отключайте службы Центра безопасности и Защитника (wscsvc, SecurityHealthService, WinDefend) через реестр или сторонние «твикеры». Microsoft предупреждает, что это может сделать систему нестабильной. Если служба Центра безопасности выключена, Защитник не видит сторонний антивирус и остаётся включённым рядом с ним, то есть вы получаете тот самый конфликт.</p>
+</div>
+
+<h2>Когда второй инструмент имеет смысл</h2>
+<p>Если компьютер ведёт себя странно или вы не доверяете конкретному файлу, второе мнение полезно. Для этого подходят сканеры, которые запускаются вручную и не висят в памяти.</p>
+<h3>Microsoft Safety Scanner</h3>
+<p>Отдельная программа от Microsoft, которую не нужно устанавливать. Она проверяет компьютер только по вашей команде и перестаёт работать через 10 дней после скачивания, поэтому перед каждой проверкой её надо скачать заново. Подробный отчёт лежит в файле <code>%SYSTEMROOT%\debug\msert.log</code>. Microsoft подчёркивает, что Safety Scanner не заменяет постоянный антивирус.</p>
+<h3>Автономная проверка Защитника</h3>
+<p>Некоторые вредоносы прячутся, пока Windows запущена. Для таких случаев в Защитнике есть автономная проверка (Microsoft Defender Offline). Она запускается в приложении «Безопасность Windows»: раздел «Защита от вирусов и угроз», затем параметры сканирования и пункт автономной проверки. Компьютер перезагрузится и проверится в среде восстановления Windows до загрузки системы, поэтому сначала сохраните открытые документы. Результат потом виден в журнале защиты.</p>
+<h3>VirusTotal для отдельных файлов</h3>
+<p>VirusTotal проверяет файл или ссылку более чем 70 антивирусами и сервисами блок-листов сразу. Это удобно, когда один антивирус ругается на файл, а вы не уверены, что это не ложное срабатывание.</p>
+<div class="warn">
+<p>Не загружайте на VirusTotal личные документы, сканы паспорта, рабочие файлы. По правилам сервиса отчёты о проверке видит его сообщество, а содержимое загруженных файлов может быть передано платным клиентам VirusTotal. Для своих файлов безопаснее искать отчёт по хэшу SHA-256 (VirusTotal принимает в строке поиска MD5, SHA-1 и SHA-256): так файл никуда не отправляется. Отчёт найдётся, только если этот файл кто-то уже проверял.</p>
+</div>
+
+<h2>Что важнее второго антивируса</h2>
+<p>Второй антивирус не спасёт от файла, который вы сами скачали и запустили, разрешив ему всё. Несколько настроек и привычек дают больше.</p>
+<ul>
+<li>Ставьте обновления Windows и программ. Сам Защитник тоже получает исправления: 20 мая 2026 года две его уязвимости (CVE-2026-41091 и CVE-2026-45498) попали в каталог эксплуатируемых уязвимостей CISA, а Microsoft закрыла их обновлениями движка и платформы Защитника, которые при настройках по умолчанию ставятся автоматически.</li>
+<li>Не выключайте SmartScreen. Он сверяет скачанные файлы со списком известных вредоносных программ и предупреждает, если файл опасного типа и мало кому известен. Учтите, что он проверяет файлы из интернета, а файлы из общих сетевых папок не проверяет.</li>
+<li>Включите контролируемый доступ к папкам: «Безопасность Windows», раздел «Защита от вирусов и угроз», «Управление настройками», затем пункт управления контролируемым доступом к папкам. По умолчанию он выключен и работает, только если Защитник основной антивирус и защита в реальном времени включена. Когда он включён, недоверенные программы не могут менять файлы в папках «Документы», «Изображения», «Видео», «Музыка» и «Избранное», а также писать в загрузочные секторы диска. Если какая-то нужная программа перестанет сохранять файлы, её можно добавить в разрешённые.</li>
+<li>Делайте резервные копии важных файлов на внешний диск или в облако с историей версий. Если шифровальщик всё-таки зашифрует файлы, данные можно будет восстановить из копии.</li>
+<li>Не запускайте кряки, активаторы и «бесплатные» версии платных программ с непонятных сайтов. Если инструкция к файлу просит отключить антивирус перед запуском, это повод не запускать его вовсе.</li>
+</ul>
+
+<h2>Как с этим связана Метла</h2>
+<p><a href="/">Метла</a> не второй антивирус и не конфликтует с Защитником. Файлы она проверяет через AMSI, стандартный интерфейс Windows, который передаёт данные установленному антивирусу; на обычном компьютере это и есть Защитник. Своей вирусной базы у Метлы нет. Она добавляет проверки, которые антивирус обычно не показывает списком: автозагрузку, задачи планировщика и службы, запущенные процессы, подмену запуска программ через реестр, записи в файле hosts, слишком широкие исключения Защитника (вредоносы добавляют их, чтобы их не нашли) и сетевую активность по программам. Отчёт VirusTotal Метла открывает по хэшу файла, сам файл не отправляется. Программа бесплатная, исходный код открыт под лицензией MIT.</p>
+<figure>
+<img src="/img/protect.png" width="1104" height="681" alt="Вкладка «Защита» в программе Метла: список найденных элементов автозагрузки и процессов с причиной, по которой каждый помечен" loading="lazy">
+<figcaption>Вкладка «Защита» в Метле.</figcaption>
+</figure>
+<p><a class="cta" href="/">Скачать Метлу</a></p>
+
+<h2>Источники</h2>
+<ol class="sources">
+<li>Microsoft Learn. Microsoft Defender Antivirus compatibility with other security products. <a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility">https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility</a></li>
+<li>AV-TEST. Microsoft Defender Antivirus (Consumer) 4.18, Windows 11, октябрь 2026. <a href="https://www.av-test.org/en/antivirus/home-windows/windows-11/october-2026/microsoft-defender-antivirus-consumer-4.18-261516/">https://www.av-test.org/en/antivirus/home-windows/windows-11/october-2026/microsoft-defender-antivirus-consumer-4.18-261516/</a></li>
+<li>AV-Comparatives. Consumer Real-World Protection Test February-May 2026. <a href="https://av-comparatives.org/consumer-real-world-protection-test-february-may-2026/">https://av-comparatives.org/consumer-real-world-protection-test-february-may-2026/</a></li>
+<li>AV-Comparatives. Malware Protection Test March 2026 (PDF). <a href="https://www.av-comparatives.org/wp-content/uploads/2026/04/avc_mpt_202603.pdf">https://www.av-comparatives.org/wp-content/uploads/2026/04/avc_mpt_202603.pdf</a></li>
+<li>AV-Comparatives. Is Microsoft Defender Enough? Putting Built-In Protection into Context. <a href="https://av-comparatives.org/is-microsoft-defender-enough/">https://av-comparatives.org/is-microsoft-defender-enough/</a></li>
+<li>Microsoft Learn. Microsoft Safety Scanner Download. <a href="https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download">https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download</a></li>
+<li>Поддержка Microsoft. Help protect my PC with Microsoft Defender Offline. <a href="https://support.microsoft.com/en-us/windows/help-protect-my-pc-with-microsoft-defender-offline-9306d528-64bf-4668-5b80-ff533f183d6c">https://support.microsoft.com/en-us/windows/help-protect-my-pc-with-microsoft-defender-offline-9306d528-64bf-4668-5b80-ff533f183d6c</a></li>
+<li>Microsoft Learn. Microsoft Defender SmartScreen. <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/">https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/</a></li>
+<li>Microsoft Learn. Protect folders from ransomware with controlled folder access. <a href="https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview">https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview</a></li>
+<li>VirusTotal. How it works. <a href="https://docs.virustotal.com/docs/how-it-works">https://docs.virustotal.com/docs/how-it-works</a></li>
+<li>VirusTotal. Searching. <a href="https://docs.virustotal.com/docs/searching">https://docs.virustotal.com/docs/searching</a></li>
+<li>Microsoft Learn. Configure controlled folder access. <a href="https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-configure">https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-configure</a></li>
+<li>CISA. CISA Adds Seven Known Exploited Vulnerabilities to Catalog, 20.05.2026. <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4182ffb">https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4182ffb</a></li>
+<li>Help Net Security. Microsoft Defender vulnerabilities exploited in the wild (CVE-2026-41091, CVE-2026-45498). <a href="https://www.helpnetsecurity.com/2026/05/21/microsoft-defender-vulnerabilities-cve-2026-41091-cve-2026-45498/">https://www.helpnetsecurity.com/2026/05/21/microsoft-defender-vulnerabilities-cve-2026-41091-cve-2026-45498/</a></li>
+<li>Исходный код Метлы на GitHub. <a href="https://github.com/LosyashNumber111/metla">https://github.com/LosyashNumber111/metla</a></li>
+</ol>
+</main>
+<footer>
+<p>Другие ответы: <a href="/chto-udalit-s-diska-c/">Что безопасно удалить с диска C</a> · <a href="/windows-old/">Можно ли удалить Windows.old</a> · <a href="/bleachbit-ili-ccleaner/">BleachBit или CCleaner</a></p>
+<p><a href="/">Метла</a>: бесплатная программа для очистки диска и дополнительной защиты Windows. Автор <a href="https://github.com/LosyashNumber111">DokkiTheOne</a>, лицензия MIT.</p>
+</footer>
+</body>
+</html>

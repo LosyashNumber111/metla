@@ -30,6 +30,15 @@ public partial class App : Application
 
         Core.Loc.Init();
         var args = e.Args;
+        if (Core.Setup.IsSetupRun(args) || args.Contains("--uninstall"))
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            ThemeManager.Init();
+            try { if (args.Contains("--uninstall")) Core.Setup.Uninstall(); else Core.Setup.Install(); }
+            catch (Exception ex) { Dialog.Info(null, "Метла", ex.Message); }
+            Shutdown();
+            return;
+        }
         // тихая очистка по расписанию: без окна
         if (args.Contains("--autoclean"))
         {

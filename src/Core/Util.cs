@@ -320,28 +320,12 @@ internal static class Shell
         return exe != null && RunElevated(exe, "");
     }
 
-    /// <summary>Ярлык на рабочем столе. Пути передаются через переменные окружения — без подстановки в команду.</summary>
+    /// <summary>Ярлык на рабочем столе.</summary>
     public static string CreateDesktopShortcut()
     {
         var exe = Environment.ProcessPath ?? throw new InvalidOperationException("Не найден путь к программе");
         var lnk = Path.Combine(Dirs.Desktop, "Метла.lnk");
-        var psi = new ProcessStartInfo("powershell.exe")
-        {
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            ArgumentList =
-            {
-                "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-                "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:M_LNK);$s.TargetPath=$env:M_EXE;" +
-                "$s.WorkingDirectory=$env:M_DIR;$s.IconLocation=$env:M_EXE+',0';$s.Description='Метла';$s.Save()",
-            },
-        };
-        psi.Environment["M_LNK"] = lnk;
-        psi.Environment["M_EXE"] = exe;
-        psi.Environment["M_DIR"] = Path.GetDirectoryName(exe) ?? "";
-        using var p = Process.Start(psi)!;
-        p.WaitForExit(30000);
-        if (!File.Exists(lnk)) throw new IOException("Ярлык не создан");
+        Setup.CreateShortcut(lnk, exe);
         return lnk;
     }
 
