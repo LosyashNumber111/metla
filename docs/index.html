@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Метла — очистка и защита диска для Windows</title>
-<meta name="description" content="Метла — бесплатная программа для очистки диска, поиска дубликатов и проверки на вирусы. Metla — free disk cleanup and protection tool for Windows.">
+<meta name="google-site-verification" content="LxrxCblp72IuPFOsW79kYIw2M2QoLO_NIVBHDHTAkAs" />
+<!-- Google Tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD82NZ6G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Метла — бесплатная очистка и защита диска для Windows</title>
+<meta name="description" content="Бесплатная Метла чистит кэши и временные файлы, ищет дубликаты и проверяет компьютер движком Защитника Windows. Не требует прав администратора.">
 <link rel="icon" href="img/icon.png">
 <link rel="canonical" href="https://metla-cleaners.web.app/">
 <meta property="og:type" content="website">
@@ -22,23 +30,58 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Метла (Metla)",
-  "alternateName": "Metla",
-  "url": "https://metla-cleaners.web.app/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Windows 10, Windows 11, Android, macOS, Linux",
-  "description": "Бесплатная программа для очистки диска, анализа занятого места, поиска дубликатов и дополнительной проверки на вирусы через движок Защитника Windows (AMSI).",
-  "downloadUrl": "https://metla-cleaners.web.app/Metla-Setup.zip",
-  "inLanguage": ["ru", "en"],
-  "image": "https://metla-cleaners.web.app/img/og.jpg",
-  "screenshot": "https://metla-cleaners.web.app/img/clean.png",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "sameAs": ["https://github.com/LosyashNumber111/metla"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://metla-cleaners.web.app/#website",
+      "url": "https://metla-cleaners.web.app/",
+      "name": "Метла (Metla)",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "about": {
+        "@id": "https://metla-cleaners.web.app/#software"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://metla-cleaners.web.app/#software",
+      "name": "Метла (Metla)",
+      "alternateName": "Metla",
+      "url": "https://metla-cleaners.web.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11, Android 8+, macOS, Linux",
+      "description": "Бесплатная программа для очистки диска, анализа занятого места, поиска дубликатов и дополнительной проверки на вирусы через движок Защитника Windows (AMSI).",
+      "downloadUrl": "https://github.com/LosyashNumber111/metla/releases/latest",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "image": "https://metla-cleaners.web.app/img/og.jpg",
+      "screenshot": [
+        "https://metla-cleaners.web.app/img/clean.png",
+        "https://metla-cleaners.web.app/img/analyze.png",
+        "https://metla-cleaners.web.app/img/protect.png"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "sameAs": [
+        "https://github.com/LosyashNumber111/metla"
+      ],
+      "softwareVersion": "3.0"
+    }
+  ]
 }
 </script>
 <noscript><style>#metla-src { display: block !important; } body { overflow: auto !important; background: #fff; }</style></noscript>
-<link rel="stylesheet" href="w7.css?v=15">
+<link rel="preload" as="image" href="wall/default.jpg" fetchpriority="high">
+<link rel="stylesheet" href="w7.css?v=16">
 <script>
   (function () {
     var h = document.documentElement, t = 'light', l = 'ru';
@@ -190,7 +233,7 @@
       <h1 id="download" data-en="Metla: disk cleanup and protection">Метла: уборка и защита диска</h1>
       <p class="lead" data-en="Free up disk space and check your PC for viruses — free and without unnecessary questions.">Освободите место на диске и проверьте компьютер на вирусы — бесплатно и без лишних вопросов.</p>
       <div class="hero">
-        <img width="128" height="128" src="img/icon.png" alt="">
+        <img width="128" height="128" src="img/icon.png" alt="Значок программы Метла">
         <div>
           <h2 class="hero-t">Метла 3.0</h2>
           <div class="sub" data-en="Free program · Russian and English">Бесплатная программа · русский и английский язык</div>
@@ -202,9 +245,10 @@
           </ul>
           <a class="btn big" href="https://github.com/LosyashNumber111/metla/releases/latest" data-open="downloads"><span class="dl">&#11015;</span><span data-en="Download Metla">Скачать Метлу</span></a>
           <a class="btn big" href="https://dalink.to/dokkitheone" target="_blank" rel="noopener"><span data-en="♥ Support the author">♥ Поддержать автора</span></a>
+          <div class="meta" style="word-break:break-all">SHA-256 Metla-Setup.zip: <code>a37b1ee4e10b47b5c152ce64cfb19c6112f16a8b0a4712b45310a3395cdb42b6</code> · <span data-en="Release 3.0 of 15.12.2026">Выпуск 3.0 от 15.12.2026</span> · <a href="https://github.com/LosyashNumber111/metla/releases" data-en="All releases">Все версии</a></div>
           <div class="meta" data-en="Metla-Setup.zip · 0.4 MB · for Windows 10 and 11. Metla is free — support helps release updates.">Metla-Setup.zip · 0,4 МБ · для Windows 10 и 11. Метла бесплатна — поддержка помогает выпускать обновления.</div>
         </div>
-        <div class="thumb" data-src="img/clean.png"><img width="1104" height="681" src="img/clean.png" alt="Метла"></div>
+        <div class="thumb" data-src="img/clean.png"><img width="1104" height="681" src="img/clean.png" alt="Метла: окно очистки диска"></div>
       </div>
 
       <h2 id="features" data-en="What Metla can do">Что умеет Метла</h2>
@@ -237,10 +281,10 @@
 
       <h2 id="screens" data-en="Screenshots">Снимки экрана</h2>
       <div class="shots">
-        <figure data-src="img/analyze.png"><img width="1104" height="681" src="img/analyze.png" alt=""><figcaption data-en="Disk analysis">Анализ диска</figcaption></figure>
-        <figure data-src="img/programs.png"><img width="1104" height="681" src="img/programs.png" alt=""><figcaption data-en="Programs (dark theme)">Программы (тёмная тема)</figcaption></figure>
-        <figure data-src="img/protect.png"><img width="1104" height="681" src="img/protect.png" alt=""><figcaption data-en="Protection">Защита</figcaption></figure>
-        <figure data-src="img/clean-en.png"><img width="1104" height="681" src="img/clean-en.png" alt=""><figcaption>English</figcaption></figure>
+        <figure data-src="img/analyze.png"><img width="1104" height="681" src="img/analyze.png" alt="Метла: анализ диска — что занимает место"><figcaption data-en="Disk analysis">Анализ диска</figcaption></figure>
+        <figure data-src="img/programs.png"><img width="1104" height="681" src="img/programs.png" alt="Метла: список установленных программ, тёмная тема"><figcaption data-en="Programs (dark theme)">Программы (тёмная тема)</figcaption></figure>
+        <figure data-src="img/protect.png"><img width="1104" height="681" src="img/protect.png" alt="Метла: проверка на вирусы через AMSI, автозагрузка и службы"><figcaption data-en="Protection">Защита</figcaption></figure>
+        <figure data-src="img/clean-en.png"><img width="1104" height="681" src="img/clean-en.png" alt="Metla: cleanup window in English"><figcaption>English</figcaption></figure>
       </div>
 
       <h2 id="trailer" data-en="Trailer">Трейлер</h2>
@@ -269,7 +313,11 @@
         <tr><td data-en="Disk space">Место на диске</td><td data-en="2 MB">2 МБ</td></tr>
         <tr><td data-en="Antivirus">Антивирус</td><td data-en="Windows Defender or any antivirus with AMSI support">Защитник Windows или любой антивирус с поддержкой AMSI</td></tr>
         <tr><td data-en="Price">Стоимость</td><td data-en="Free">Бесплатно</td></tr>
+        <tr><td data-en="Other platforms">Другие платформы</td><td data-en="Android 8+, macOS and Linux builds — on the &lt;a href=&quot;https://github.com/LosyashNumber111/metla/releases/latest&quot;&gt;releases page&lt;/a&gt;">Сборки для Android 8+, macOS и Linux — на <a href="https://github.com/LosyashNumber111/metla/releases/latest">странице выпусков</a></td></tr>
       </table>
+
+      <h2 id="safe" data-en="What exactly does Metla delete?">Что именно удаляет Метла?</h2>
+      <p data-en="Metla deletes only what programs recreate anyway: temporary files, browser and game caches, GPU shaders, driver installer leftovers — more than 40 categories. System folders, your profile, documents, game saves and Minecraft worlds are protected. Before cleaning you can open the file list of every category and create a restore point.">Метла удаляет только то, что программы создадут заново: временные файлы, кэши браузеров и игр, шейдеры видеокарты, остатки установщиков драйверов — больше 40 категорий. Системные папки, профиль, документы, сохранения игр и миры Minecraft защищены. Перед очисткой можно открыть список файлов каждой категории и создать точку восстановления.</p>
 
       <h2 id="help" data-en="Help and Support">Справка и поддержка</h2>
       <details><summary data-en="Won't Metla delete something important?">Не удалит ли Метла что-нибудь нужное?</summary><p data-en="Only caches and temporary files are removed. System folders, your profile, documents, game saves and Minecraft worlds are protected. Before cleaning you can open the file list of every category and create a restore point.">Удаляются только кэши и временные файлы. Системные папки, профиль, документы, сохранения игр и миры Minecraft защищены. Перед очисткой можно открыть список файлов каждой категории и создать точку восстановления.</p></details>
@@ -282,7 +330,7 @@
   <div class="status"><span data-en="Items: 6">Элементов: 6</span><span data-en="Metla-Setup.zip — 0.4 MB">Metla-Setup.zip — 0,4 МБ</span><span data-en="Free">Бесплатно</span></div>
 </div>
 
-<script src="w7.js?v=15"></script>
+<script src="w7.js?v=16"></script>
 
 <!-- Firebase Analytics: посещения и скачивания -->
 <script type="module">

@@ -32,3 +32,6 @@ portfolio/
 .idea/
 *.user
 *.suo
+
+# SEO-аудиты
+*-audit/
